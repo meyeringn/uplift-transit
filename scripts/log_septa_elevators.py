@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent / "data" / "septa-elevator"
 OUTAGES = ROOT / "outages.csv"
 COVERAGE = ROOT / "coverage.csv"
 FIELDS = ["outage_id", "line", "station", "elevator", "message", "alternate_url",
-          "first_seen_utc", "last_confirmed_out_utc", "resolved_seen_utc", "status"]
+          "first_seen_utc", "last_confirmed_out_utc", "resolved_seen_utc", "status", "out_before_logging_began"]
 HEARTBEAT_HOURS = 23
 
 
@@ -73,7 +73,7 @@ def parse_time(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
 
 
-def update_episodes(rows, current, ts):
+def update_episodes(rows, current, ts, first_check=False):
     """Apply one snapshot. Returns (rows, changed) where changed means a new,
     resolved or re-worded outage. Pure function: easy to test."""
     current = {key(item): item for item in current}
@@ -96,6 +96,8 @@ def update_episodes(rows, current, ts):
                 "station": (item.get("station") or "").strip(), "elevator": (item.get("elevator") or "").strip(),
                 "message": (item.get("message") or "").strip(), "alternate_url": (item.get("alternate_url") or "").strip(),
                 "first_seen_utc": ts, "last_confirmed_out_utc": ts, "resolved_seen_utc": "", "status": "open",
+                # On the very first check we can't know when these outages began.
+                "out_before_logging_began": "yes" if first_check else "no",
             })
             changed = True
     return rows, changed
@@ -113,7 +115,7 @@ def main():
     ts = now_utc()
     rows = read_rows(OUTAGES)
     coverage = read_rows(COVERAGE)
-    rows, changed = update_episodes(rows, data["results"], ts)
+    rows, changed = update_episodes(rows, data["results"], ts, first_check=not coverage)
     beat = heartbeat_due(coverage, ts)
     if changed or beat:
         for r in rows:  # every commit re-confirms what is still out

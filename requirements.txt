@@ -1,6 +1,8 @@
+# outputs/*.pkl were saved with scikit-learn 1.8.0 (read from the pickle metadata).
+# Loading them with a different version can fail or behave differently.
+scikit-learn==1.8.0
 pandas
 numpy
-scikit-learn
 xgboost
 shap
 matplotlib
@@ -8,3 +10,4 @@ seaborn
 imbalanced-learn
 jupyter
 requests
+# scripts/log_septa_elevators.py needs only the Python standard library.

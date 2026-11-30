@@ -40,6 +40,12 @@ class Episodes(unittest.TestCase):
         self.assertTrue(changed)
         self.assertEqual(rows[0]["message"], "Use eastbound elevator")
 
+    def test_first_check_flags_outages_already_in_progress(self):
+        rows, _ = L.update_episodes([], [A], "2026-11-30T05:00:00Z", first_check=True)
+        self.assertEqual(rows[0]["out_before_logging_began"], "yes")
+        rows, _ = L.update_episodes(rows, [A, B], "2026-11-30T05:30:00Z")
+        self.assertEqual(rows[1]["out_before_logging_began"], "no")
+
     def test_heartbeat(self):
         self.assertTrue(L.heartbeat_due([], "2026-11-30T05:00:00Z"))
         cov = [{"checked_utc": "2026-11-30T05:00:00Z"}]

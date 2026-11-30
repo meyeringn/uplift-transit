@@ -60,6 +60,21 @@ The complete pipeline runs end-to-end across three notebooks:
 
 -----
 
+## Real SEPTA Outage Data (collecting since November 30, 2026)
+
+UpLift now records **real elevator outages** from SEPTA's public elevator outage API, which needs no key but keeps no history. A GitHub workflow (`.github/workflows/septa-elevator-log.yml`) checks the feed every 30 minutes and turns each snapshot into outage episodes:
+
+- `data/septa-elevator/outages.csv` has one row per outage: line, station, elevator, SEPTA's access message, when it was first seen out, and when it was seen back in service.
+- `data/septa-elevator/coverage.csv` gets a daily check-in row, so gaps in logging are visible.
+
+**How to read the timestamps:** the logger commits only when an outage starts, ends or changes wording, plus once a day. So the true return-to-service time falls between `last_confirmed_out_utc` and `resolved_seen_utc`. Outages already in progress at the first check (9, on November 30, 2026) are marked `out_before_logging_began = yes`, because their real start times are unknown.
+
+**Why this matters:** the model above is trained on synthetic data. After a few months, this log will give real outage frequency and duration for every SEPTA elevator. That's the outcome label UpLift needs for training on real data, and the evidence advocates need to show which stations strand Disabled riders most often.
+
+Run it yourself: `python3 scripts/log_septa_elevators.py`. Tests: `python3 -m unittest discover tests`.
+
+-----
+
 ## Pipeline Outputs
 
 ### Exploratory Data Analysis
