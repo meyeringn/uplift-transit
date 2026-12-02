@@ -1,0 +1,23 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# Local-only Claude notes and test output
+CLAUDE.local.md
+.claude/settings.local.json
+shots/
+shots-live/
+test-results/

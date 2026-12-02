@@ -17,7 +17,7 @@ On more than one occasion, I have shown up at a station — sometimes running la
 
 That is not a Philadelphia problem. It is not even an American problem.
 
-- **3.6 million** Americans with disabilities that affect travel do not leave their homes. Broken accessibility equipment is a direct contributor.
+- **3.6 million** Disabled Americans whose disabilities affect travel do not leave their homes. Broken accessibility equipment is a direct contributor.
 - The MTA in New York City has elevators at only **23% of its subway stations** — and those elevators break down regularly.
 - A 2024 international review covering 34 studies found that physical infrastructure failure is one of the most consistently reported barriers to transit use for Disabled people, across every region studied.
 
