@@ -2,7 +2,8 @@
 
 SEPTA's public API (https://www3.septa.org/api/elevator/index.php, no key needed)
 lists the elevators out of service right now. It keeps no history. This script,
-run every 30 minutes by .github/workflows/septa-elevator-log.yml, turns those
+scheduled every 30 minutes by .github/workflows/septa-elevator-log.yml (GitHub often
+runs it far less often, so check the Actions run history), turns those
 snapshots into a history of outage episodes:
 
   data/septa-elevator/outages.csv   one row per outage episode

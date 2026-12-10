@@ -1,6 +1,7 @@
 name: Log SEPTA elevator outages
 
-# Polls SEPTA's public elevator outage API every 30 minutes and records outage
+# Polls SEPTA's public elevator outage API (scheduled every 30 minutes; GitHub may run it
+# less often) and records outage
 # episodes in data/septa-elevator/. Commits only when an outage starts, ends or
 # changes, plus a daily check-in, so history stays small.
 # Note: GitHub only runs scheduled workflows from the default branch.

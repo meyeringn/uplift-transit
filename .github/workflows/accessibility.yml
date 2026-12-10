@@ -1,0 +1,29 @@
+name: Accessibility
+
+# Runs axe-core (WCAG 2.0, 2.1 and 2.2 A and AA) on this tool's pages at
+# 375px and 1280px, before a change goes live. See .github/a11y/axe-check.mjs.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Playwright and axe-core
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund --prefix .github/a11y playwright@1 @axe-core/playwright@4
+          .github/a11y/node_modules/.bin/playwright install --with-deps chromium
+      - name: Check every page at phone and desktop widths
+        run: node .github/a11y/axe-check.mjs
