@@ -10,6 +10,7 @@ on:
     - cron: "7,37 * * * *"
   workflow_dispatch:
   push:
+    branches: [main]   # commits data, so never run on pull request branches
     paths:
       - "scripts/log_septa_elevators.py"
       - ".github/workflows/septa-elevator-log.yml"
