@@ -62,7 +62,7 @@ The complete pipeline runs end-to-end across three notebooks:
 
 ## Real SEPTA Outage Data (collecting since November 30, 2026)
 
-UpLift now records **real elevator outages** from SEPTA's public elevator outage API, which needs no key but keeps no history. A GitHub workflow (`.github/workflows/septa-elevator-log.yml`) checks the feed every 30 minutes and turns each snapshot into outage episodes:
+UpLift now records **real elevator outages** from SEPTA's public elevator outage API, which needs no key but keeps no history. A GitHub workflow (`.github/workflows/septa-elevator-log.yml`) is scheduled to check the feed every 30 minutes and turns each snapshot into outage episodes. **In practice GitHub runs it far less often:** 24 runs from November 30 to December 10, 2026, about every 10 hours ([run history](https://github.com/meyeringn/uplift-transit/actions/workflows/septa-elevator-log.yml)). GitHub delays scheduled workflows when its servers are busy, so outages shorter than the gap between runs can be missed, and every duration in this log is a range.
 
 - `data/septa-elevator/outages.csv` has one row per outage: line, station, elevator, SEPTA's access message, when it was first seen out, and when it was seen back in service.
 - `data/septa-elevator/coverage.csv` gets a daily check-in row, so gaps in logging are visible.
@@ -70,6 +70,8 @@ UpLift now records **real elevator outages** from SEPTA's public elevator outage
 **How to read the timestamps:** the logger commits only when an outage starts, ends or changes wording, plus once a day. So the true return-to-service time falls between `last_confirmed_out_utc` and `resolved_seen_utc`. Outages already in progress at the first check (9, on November 30, 2026) are marked `out_before_logging_began = yes`, because their real start times are unknown.
 
 **Why this matters:** the model above is trained on synthetic data. After a few months, this log will give real outage frequency and duration for every SEPTA elevator. That's the outcome label UpLift needs for training on real data, and the evidence advocates need to show which stations strand Disabled riders most often.
+
+**See it: [Elevator Watch](https://meyeringn.github.io/uplift-transit/elevator-watch/)** shows which elevators were out at the last check, outages by line and station, elevators that failed more than once, and every outage logged, in English and Spanish. It reads the two CSV files above straight from this repository, so it updates every time the logger commits. Code: `elevator-watch/`. Tests: `node --test elevator-watch/tests/*.test.js`.
 
 Run it yourself: `python3 scripts/log_septa_elevators.py`. Tests: `python3 -m unittest discover tests`.
 

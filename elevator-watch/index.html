@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://meyeringn.goatcounter.com; connect-src 'self' https://meyeringn.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Elevator Watch: SEPTA elevator outages</title>
+  <meta name="description" content="Which SEPTA elevators are out right now, and which keep breaking? A running history of SEPTA's elevator outage feed, for Disabled riders and advocates.">
+  <meta property="og:title" content="Elevator Watch">
+  <meta property="og:description" content="Which SEPTA elevators are out right now, and which keep breaking?">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass:wght@700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="gc.js"></script>
+  <script data-goatcounter="https://meyeringn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i="skip">Skip to content</a>
+
+  <header class="sign">
+    <div class="wrap sign-row">
+      <p class="eyebrow" data-i="eyebrow">UpLift · SEPTA elevator outage log</p>
+      <button type="button" class="lang" id="lang" lang="es" data-i="langSwitch">En español</button>
+    </div>
+    <div class="wrap">
+      <h1 data-i="title">Elevator Watch</h1>
+      <p class="tagline" data-i="tagline">Which SEPTA elevators are out right now, and which keep breaking?</p>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <p class="intro" data-i="intro">For Disabled riders, one broken elevator can close a whole station. SEPTA's public feed shows only what is out right now and keeps no history. UpLift keeps that history, so riders and advocates can see the pattern.</p>
+      <p id="status" class="status" role="status" data-i="loading">Loading the outage log…</p>
+
+      <section aria-labelledby="now-h" class="block">
+        <h2 id="now-h" data-i="nowHeading">Out of service at the last check</h2>
+        <p id="now-count" class="lede"></p>
+        <ul id="now-list" class="now"></ul>
+      </section>
+
+      <section aria-labelledby="stats-h" class="block">
+        <h2 id="stats-h" data-i="statsHeading">Since logging began</h2>
+        <p id="stats-sub" class="sub"></p>
+        <ul id="stats" class="stats"></ul>
+      </section>
+
+      <div class="two">
+        <section aria-labelledby="line-h" class="block">
+          <h2 id="line-h" data-i="byLineHeading">Outages by line</h2>
+          <table class="bars" id="by-line"></table>
+        </section>
+        <section aria-labelledby="station-h" class="block">
+          <h2 id="station-h" data-i="byStationHeading">Stations with the most outages</h2>
+          <table class="bars" id="by-station"></table>
+        </section>
+      </div>
+
+      <section aria-labelledby="repeat-h" class="block">
+        <h2 id="repeat-h" data-i="repeatsHeading">Elevators that failed again</h2>
+        <p class="sub" data-i="repeatsIntro">The same elevator going out more than once is the pattern repair budgets should answer.</p>
+        <ul id="repeats" class="repeats"></ul>
+      </section>
+
+      <section aria-labelledby="all-h" class="block">
+        <h2 id="all-h" data-i="allHeading">Every outage logged</h2>
+        <div class="filter">
+          <label for="line-filter" data-i="filterLabel">Show</label>
+          <select id="line-filter"></select>
+        </div>
+        <p id="showing" class="sub" aria-live="polite"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="all-h">
+          <table id="all" class="log"></table>
+        </div>
+      </section>
+
+      <section aria-labelledby="about-h" class="block about">
+        <h2 id="about-h" data-i="aboutHeading">About this data</h2>
+        <p data-i="aboutSource">Source: SEPTA's public elevator outage feed.</p>
+        <p id="about-timing"></p>
+        <p data-i="aboutRecord">This is a record of what SEPTA's feed reported.</p>
+        <p data-i="aboutModel">UpLift's prediction model is still trained on synthetic data.</p>
+        <ul class="links">
+          <li><a href="../data/septa-elevator/outages.csv" download data-i="downloadOutages">Download every outage (CSV)</a></li>
+          <li><a href="../data/septa-elevator/coverage.csv" download data-i="downloadCoverage">Download the daily check-in log (CSV)</a></li>
+          <li><a href="https://github.com/meyeringn/uplift-transit" data-i="methodLink">How UpLift works</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <p data-i="footer">An independent community tool by Nico Meyering. Not affiliated with SEPTA.</p>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

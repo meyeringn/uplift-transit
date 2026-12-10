@@ -1,0 +1,102 @@
+/* Elevator Watch: wayfinding-sign look. High contrast, big numbers, nothing carried by colour alone.
+   Legal colour pairings (computed, WCAG):
+     --ink on --paper 16.5:1 · --ink on --white 18.0:1 · --muted on --paper 7.5:1
+     --link on --paper 7.0:1 · --ink on --amber 11.7:1 · --white on --sign 16.0:1
+     --amber on --sign 10.5:1 · --border on --paper 3.9:1 (UI only) · bar --ink on --track 13.7:1
+   --amber is NEVER text on a light background (1.4:1). Use it only as a fill behind --ink. */
+:root {
+  --ink: #14171a;
+  --paper: #f7f5ef;
+  --white: #ffffff;
+  --muted: #4a5058;
+  --link: #0b5d63;
+  --amber: #ffc94a;
+  --sign: #1d2227;
+  --border: #767b82;
+  --track: #e4e0d6;
+  --display: 'Overpass', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 var(--body); }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--amber); }
+.sign :focus-visible { outline-color: var(--amber); box-shadow: none; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--amber); color: var(--ink); padding: 0.75rem 1rem; font-weight: 700; z-index: 10; }
+.skip:focus { top: 1rem; }
+
+/* The header reads like a station sign: dark panel, amber stripe. */
+.sign { background: var(--sign); color: var(--white); border-bottom: 8px solid var(--amber); padding: 1rem 0 2rem; }
+.sign-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.eyebrow { margin: 0; font-weight: 700; letter-spacing: 0.04em; color: var(--amber); }
+h1 { font: 800 clamp(2.5rem, 7vw, 4.5rem)/1 var(--display); margin: 1.5rem 0 0.75rem; letter-spacing: -0.01em; }
+.tagline { font-size: clamp(1.15rem, 2.4vw, 1.5rem); margin: 0; max-width: 40rem; }
+.lang { font: 700 1rem var(--body); background: transparent; color: var(--white); border: 2px solid var(--white); padding: 0.5rem 1rem; min-height: 44px; cursor: pointer; }
+.lang:hover { background: var(--white); color: var(--sign); }
+
+main { padding: 2rem 0 3rem; }
+main:focus { outline: none; }
+.intro { font-size: 1.15rem; max-width: 44rem; margin: 0 0 1rem; }
+.status { color: var(--muted); margin: 0 0 1rem; }
+.block { margin-top: 3rem; }
+h2 { font: 800 clamp(1.5rem, 3vw, 2rem)/1.15 var(--display); margin: 0 0 0.75rem; }
+.lede { font-size: 1.2rem; font-weight: 700; margin: 0 0 1rem; }
+.sub { color: var(--muted); margin: 0 0 1rem; }
+
+/* Out now: each elevator is a card with a stop-sign marker and a word, never colour alone. */
+.now { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.now li { background: var(--white); border: 2px solid var(--ink); border-left: 12px solid var(--ink); padding: 1rem 1.25rem; }
+.now .station { font: 800 1.35rem/1.2 var(--display); margin: 0; }
+.now .meta { margin: 0.25rem 0 0.5rem; color: var(--muted); }
+.badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--amber); color: var(--ink); font-weight: 700; padding: 0.15rem 0.6rem; border: 2px solid var(--ink); font-size: 0.95rem; }
+.badge svg { width: 0.9rem; height: 0.9rem; flex: none; }
+.now .msg { margin: 0.5rem 0; }
+.now .since { margin: 0 0 0.5rem; font-size: 0.95rem; }
+
+/* Big numbers, like a departure board. */
+.stats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 0; }
+.stats li { background: var(--white); border-top: 6px solid var(--ink); padding: 1rem 1.25rem; }
+.stats .big { display: block; font: 800 3rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.stats .what { display: block; margin-top: 0.4rem; font-weight: 700; }
+
+.two { display: grid; gap: 0 2.5rem; grid-template-columns: 1fr; }
+@media (min-width: 56rem) { .two { grid-template-columns: 1fr 1fr; } }
+
+table { border-collapse: collapse; width: 100%; background: var(--white); }
+caption { text-align: start; color: var(--muted); padding: 0 0 0.5rem; }
+th, td { text-align: start; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+thead th { border-bottom: 3px solid var(--ink); font-weight: 700; }
+.num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* A bar is a picture of the number beside it, never the only way to read it. */
+.bars td.barcell { width: 45%; }
+.bar { background: var(--track); height: 1.1rem; }
+.bar span { display: block; height: 100%; background: var(--ink); }
+
+.repeats { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.repeats li { background: var(--white); border: 2px solid var(--ink); padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; justify-content: space-between; }
+.repeats .times { font: 800 1.35rem var(--display); }
+
+.filter { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.filter label { font-weight: 700; }
+select { max-width: 100%; font: 1rem var(--body); min-height: 44px; padding: 0.4rem 0.75rem; border: 2px solid var(--ink); background: var(--white); color: var(--ink); }
+.table-scroll { overflow-x: auto; }
+.table-scroll:focus-visible { outline-offset: 0; }
+.log { min-width: 46rem; }
+.still { font-weight: 700; }
+
+.about p { max-width: 46rem; }
+.links { padding-inline-start: 1.25rem; }
+.links li { margin: 0.4rem 0; }
+.foot { border-top: 2px solid var(--ink); padding-top: 1rem; padding-bottom: 2rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+@media print {
+  .sign { background: none; color: var(--ink); border-bottom-width: 4px; }
+  .eyebrow { color: var(--ink); }
+  .lang, .skip, .filter { display: none; }
+  .table-scroll { overflow: visible; }
+}
