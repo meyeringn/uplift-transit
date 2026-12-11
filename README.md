@@ -2,7 +2,7 @@
 
 ### Predicting Transit Accessibility Failures Before They Strand a Rider
 
-[![Status](https://img.shields.io/badge/status-prototype%20complete%20%7C%20synthetic%20pipeline-green)](https://github.com/meyeringn/uplift-transit)
+[![Status](https://img.shields.io/badge/status-tested%20on%20real%20MTA%20data-green)](https://github.com/meyeringn/uplift-transit)
 [![Domain](https://img.shields.io/badge/domain-transit%20equity%20%7C%20disability%20justice-blue)](https://github.com/meyeringn/uplift-transit)
 [![Algorithm](https://img.shields.io/badge/algorithm-XGBoost%20supervised%20classification-green)](https://github.com/meyeringn/uplift-transit)
 [![Author](https://img.shields.io/badge/author-Nico%20Meyering%2C%20MPA-lightgrey)](https://www.linkedin.com/in/nicolasmeyering)
@@ -37,9 +37,46 @@ The output is one probability score per unit (0.00–1.00). The maintenance team
 
 -----
 
-## Current Status
+## Trained and Tested on Real MTA Data (December 2026)
 
-> **Prototype complete — full ML pipeline built on synthetic data. Seeking transit agency partners for real-world data integration and pilot.**
+UpLift now learns from **real records**: the MTA's own monthly figures for every New York City subway elevator and escalator, January 2015 to 2026-10 ([MTA NYCT Subway Elevator and Escalator Availability](https://data.ny.gov/d/rc78-7x78), 84,474 machine-months), joined to the MTA's [asset inventory](https://data.ny.gov/d/94fv-bak7) for installation dates and setting.
+
+**The question it answers:** using only what was published through this month, which machines will be out of service for roughly three days or more next month (24-hour availability under 90%)?
+
+**How it was tested:** trained on target months up to December 2022, tuned on 2023, and tested on 2024-01 to 2026-10: 21,415 machine-months the model never saw. In the test months, 5% of machine-months had a long outage. The model is compared with two rules an agency could use today with no model at all.
+
+|Test months, real MTA data                                        |UpLift model|Rule: bad months in the past year|Rule: availability last month|
+|------------------------------------------------------------------|-----------:|-------------------------------:|---------------------------:|
+|AUC-ROC (0.5 = coin flip)                                         |0.849|0.820|0.774|
+|Average precision                                                 |0.446|0.349|0.396|
+|Long outages caught by checking the riskiest 10% each month       |56%|50%|53%|
+|Machines running fine this month: AUC-ROC / average precision     |0.774 / 0.132|0.741 / 0.100|0.651 / 0.074|
+
+**What that means, plainly:**
+
+- The model beats both rules on every measure, but **modestly**. A lot of the warning is already in a machine's recent availability, and a simple rule picks that up.
+- The case that matters most for riders is a machine that is **working now and goes down next month** (3% of those machine-months). There the model's average precision is 0.13, against 0.10 for the best rule. That is better, but it is not yet a reliable early warning on its own.
+- The strongest signals are **time since the machine's last major improvement** and **evening-rush availability**.
+- On a second question, three or more breakdowns next month, the model scores AUC-ROC 0.896 against 0.860 for the best rule (a machine's 12-month breakdown average).
+
+![Bar chart: flagging the riskiest 10% of MTA elevators and escalators each month catches 56% of next month's long outages with the UpLift model, 50% with a rule based on bad months in the past year, and 53% with a rule based on last month's availability. Test months 2024-01 to 2026-10.](outputs/mta/uplift%20mta%20capture.png)
+
+![Bar chart of the ten signals the model leans on most in the test months, led by time since the last major improvement, evening-rush availability, this month's availability and the 12-month average availability.](outputs/mta/uplift%20mta%20importance.png)
+
+**What it does not do yet:**
+
+- **It has not been tested on SEPTA.** SEPTA does not publish a month-by-month record for each machine, and this repo's own SEPTA log only began on November 30, 2026. That is far too short to test a model against. Issue #6 stays open for this.
+- The inventory is the MTA's current list, so a machine that was replaced gets its newest installation date, and about 30% of machine-months have no installation date at all.
+- The data is monthly. It can flag a risky month, not a day.
+- Planned work counts as an outage here. For a rider standing at a closed elevator, it is one.
+
+**Run it:** `python3 scripts/fetch_mta.py` refreshes the snapshots in `data/mta/` (the date is in `data/mta/sources.json`). `python3 scripts/train_mta.py` rebuilds everything in `outputs/mta/`: `metrics.json`, `importance.csv`, the two charts, the model in XGBoost's own JSON format (no pickle), and `risk_latest.csv`, which ranks every machine for the month after the latest published data. The run is repeatable: the same snapshot gives the same numbers. Feature code: `scripts/mta_features.py`, tested in `tests/test_mta_features.py`, including a check that no feature can see the month it predicts.
+
+-----
+
+## Original Prototype (Synthetic Data)
+
+> **This was the first version, built on synthetic data before the real-data model above. It is kept so the design can be compared. Every number in this section is from synthetic data.**
 
 The complete pipeline runs end-to-end across three notebooks:
 
@@ -81,37 +118,37 @@ Run it yourself: `python3 scripts/log_septa_elevators.py`. Tests: `python3 -m un
 
 ### Exploratory Data Analysis
 
-![EDA Charts](outputs/uplift_eda_charts.png)
+![EDA Charts](outputs/uplift%20eda%20charts.png)
 
 *Outage rates by equipment type, agency, age distribution, prior outage history, inspection scores, and transfer hub status.*
 
 ### Feature Correlation Matrix
 
-![Correlation Matrix](outputs/uplift_correlation_matrix.png)
+![Correlation Matrix](outputs/uplift%20correlation%20matrix.png)
 
 *Numeric feature correlations — equipment age and prior outages show strongest association with 30-day failure.*
 
 ### SMOTE Class Balancing
 
-![SMOTE Balance](outputs/uplift_smote_balance.png)
+![SMOTE Balance](outputs/uplift%20smote%20balance.png)
 
 *Class balance before and after SMOTE oversampling — applied to training set only to preserve holdout integrity.*
 
 ### Confusion Matrix
 
-![Confusion Matrix](outputs/uplift_confusion_matrix.png)
+![Confusion Matrix](outputs/uplift%20confusion%20matrix.png)
 
 *Evaluated at decision threshold = 0.30. False negatives (missed failures) are the costlier error — a Disabled rider stranded is not recoverable the way a wasted service call is.*
 
 ### Precision-Recall & ROC Curves
 
-![Performance Curves](outputs/uplift_performance_curves.png)
+![Performance Curves](outputs/uplift%20performance%20curves.png)
 
 *Operating threshold marked at 0.30. Agencies can shift this threshold based on their own budget and legal risk tolerance.*
 
 ### Feature Importance
 
-![Feature Importance](outputs/uplift_shap_summary.png)
+![Feature Importance](outputs/uplift%20shap%20summary.png)
 
 *Permutation importance on holdout set. Equipment age and prior unplanned outages are the strongest predictors. Weather exposure (avg monthly temp) ranks third — consistent with known seasonal maintenance patterns.*
 

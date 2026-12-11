@@ -1,0 +1,29 @@
+name: Model tests (real MTA data)
+
+on:
+  pull_request:
+    paths: ["scripts/**", "tests/**", "data/mta/**", "outputs/mta/**", "README.md", "requirements.txt", ".github/workflows/mta-model.yml"]
+  push:
+    branches: [main]
+    paths: ["scripts/**", "tests/**", "data/mta/**", "outputs/mta/**", "README.md", ".github/workflows/mta-model.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install pandas==3.0.5 numpy==2.5.3 xgboost==3.4.1 scikit-learn==1.8.0 matplotlib==3.11.2
+      - name: Unit tests (logger, features, README numbers)
+        run: python -m unittest discover tests -v
+      - name: Rebuild the model from the committed snapshot
+        run: python scripts/train_mta.py
+      - name: The committed results must be reproducible
+        run: git diff --exit-code -- outputs/mta/metrics.json outputs/mta/importance.csv

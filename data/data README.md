@@ -1,6 +1,20 @@
 # UpLift — Data Directory
 
-This folder contains the dataset used to train and evaluate the UpLift predictive maintenance model.
+This folder holds three kinds of data:
+
+- `mta/`: **real** MTA New York City subway elevator and escalator records, used to train and test the current model (see below).
+- `septa-elevator/`: a **real** running log of SEPTA's elevator outage feed (see the main README).
+- `uplift equipment data.csv`: the **synthetic** dataset behind the original prototype notebooks.
+
+-----
+
+## `mta/` (real data)
+
+- `availability.csv.gz`: [MTA NYCT Subway Elevator and Escalator Availability: Beginning 2015](https://data.ny.gov/d/rc78-7x78). One row per machine per month: outages (scheduled, unscheduled), entrapments, time since major improvement, and availability for the morning rush, evening rush and the full day.
+- `inventory.csv.gz`: [MTA Subway Elevator and Escalator Asset Inventory](https://data.ny.gov/d/94fv-bak7). One row per active machine: installation dates, station, line, and whether it is outdoors or at street level.
+- `sources.json`: the exact download URLs and when they were fetched.
+
+Refresh with `python3 scripts/fetch_mta.py`. Both datasets are published by the MTA through New York State's open data portal.
 
 -----
 

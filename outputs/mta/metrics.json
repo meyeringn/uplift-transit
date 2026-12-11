@@ -1,0 +1,202 @@
+{
+  "data": {
+    "availability": {
+      "title": "MTA NYCT Subway Elevator and Escalator Availability: Beginning 2015",
+      "page": "https://data.ny.gov/d/rc78-7x78",
+      "fetched_utc": "2026-12-11T11:34:50Z"
+    },
+    "inventory": {
+      "title": "MTA Subway Elevator and Escalator Asset Inventory",
+      "page": "https://data.ny.gov/d/94fv-bak7",
+      "fetched_utc": "2026-12-11T11:34:50Z"
+    }
+  },
+  "latest_month": "2026-10",
+  "labels": {
+    "primary": "24-hour availability below 90% next month (out roughly 3+ days)",
+    "secondary": "3+ unscheduled outages next month"
+  },
+  "inspection_budget": "top 10% of machines each month",
+  "primary": {
+    "split": {
+      "train": {
+        "rows": 52446,
+        "machines": 627,
+        "first": "2015-02",
+        "last": "2022-12",
+        "base_rate": 0.131
+      },
+      "validation": {
+        "rows": 7333,
+        "machines": 637,
+        "first": "2023-01",
+        "last": "2023-12",
+        "base_rate": 0.08
+      },
+      "test": {
+        "rows": 21415,
+        "machines": 698,
+        "first": "2024-01",
+        "last": "2026-10",
+        "base_rate": 0.048
+      }
+    },
+    "test": {
+      "model": {
+        "auc_roc": 0.849,
+        "avg_precision": 0.446,
+        "recall_top10": 0.559,
+        "precision_top10": 0.264,
+        "threshold": 0.164,
+        "f2": 0.462,
+        "recall": 0.532,
+        "precision": 0.302,
+        "flagged_share": 0.084
+      },
+      "last_month": {
+        "auc_roc": 0.774,
+        "avg_precision": 0.396,
+        "recall_top10": 0.526,
+        "precision_top10": 0.248,
+        "threshold": 0.047,
+        "f2": 0.42,
+        "recall": 0.585,
+        "precision": 0.197,
+        "flagged_share": 0.141
+      },
+      "past_year": {
+        "auc_roc": 0.82,
+        "avg_precision": 0.349,
+        "recall_top10": 0.5,
+        "precision_top10": 0.236,
+        "threshold": 1.068,
+        "f2": 0.409,
+        "recall": 0.552,
+        "precision": 0.201,
+        "flagged_share": 0.131
+      },
+      "running_fine_this_month": {
+        "rows": 20258,
+        "base_rate": 0.03,
+        "model": {
+          "auc_roc": 0.774,
+          "avg_precision": 0.132
+        },
+        "last_month": {
+          "auc_roc": 0.651,
+          "avg_precision": 0.074
+        },
+        "past_year": {
+          "auc_roc": 0.741,
+          "avg_precision": 0.1
+        }
+      }
+    },
+    "test_by_type": {
+      "Elevator": {
+        "rows": 12587,
+        "base_rate": 0.03,
+        "auc_roc": 0.843,
+        "avg_precision": 0.372
+      },
+      "Escalator": {
+        "rows": 8828,
+        "base_rate": 0.073,
+        "auc_roc": 0.826,
+        "avg_precision": 0.489
+      }
+    },
+    "trees": 171
+  },
+  "secondary": {
+    "split": {
+      "train": {
+        "rows": 53506,
+        "machines": 628,
+        "first": "2015-02",
+        "last": "2022-12",
+        "base_rate": 0.393
+      },
+      "validation": {
+        "rows": 7546,
+        "machines": 637,
+        "first": "2023-01",
+        "last": "2023-12",
+        "base_rate": 0.368
+      },
+      "test": {
+        "rows": 22720,
+        "machines": 698,
+        "first": "2024-01",
+        "last": "2026-10",
+        "base_rate": 0.36
+      }
+    },
+    "test": {
+      "model": {
+        "auc_roc": 0.896,
+        "avg_precision": 0.837,
+        "recall_top10": 0.263,
+        "precision_top10": 0.939,
+        "threshold": 0.277,
+        "f2": 0.813,
+        "recall": 0.866,
+        "precision": 0.653,
+        "flagged_share": 0.477
+      },
+      "last_month": {
+        "auc_roc": 0.856,
+        "avg_precision": 0.761,
+        "recall_top10": 0.25,
+        "precision_top10": 0.892,
+        "threshold": 1.0,
+        "f2": 0.807,
+        "recall": 0.923,
+        "precision": 0.537,
+        "flagged_share": 0.619
+      },
+      "past_year": {
+        "auc_roc": 0.86,
+        "avg_precision": 0.769,
+        "recall_top10": 0.248,
+        "precision_top10": 0.885,
+        "threshold": 1.833,
+        "f2": 0.781,
+        "recall": 0.837,
+        "precision": 0.615,
+        "flagged_share": 0.49
+      },
+      "running_fine_this_month": {
+        "rows": 20379,
+        "base_rate": 0.38,
+        "model": {
+          "auc_roc": 0.884,
+          "avg_precision": 0.832
+        },
+        "last_month": {
+          "auc_roc": 0.842,
+          "avg_precision": 0.757
+        },
+        "past_year": {
+          "auc_roc": 0.862,
+          "avg_precision": 0.795
+        }
+      }
+    },
+    "test_by_type": {
+      "Elevator": {
+        "rows": 13250,
+        "base_rate": 0.203,
+        "auc_roc": 0.795,
+        "avg_precision": 0.516
+      },
+      "Escalator": {
+        "rows": 9470,
+        "base_rate": 0.579,
+        "auc_roc": 0.906,
+        "avg_precision": 0.916
+      }
+    },
+    "trees": 215
+  }
+}
