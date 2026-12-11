@@ -9,7 +9,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 - Train and test UpLift on real MTA elevator and escalator data (#12, 2026-12-11)
 - Data workflow: run its push trigger on main only (#9, 2026-12-10)
 - Add Elevator Watch: a public page for the SEPTA elevator outage log (#10, 2026-12-10)
-- Start logging real SEPTA elevator outages every 30 minutes (#7, 2026-11-30)
+- Start logging real SEPTA elevator outages (#7, 2026-11-30). It was scheduled every 30 minutes; GitHub ran it about every 10 hours in practice (see the README).
 
 ## [v0.1-design-memo] - 2026-05-25
 
