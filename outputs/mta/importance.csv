@@ -1,0 +1,27 @@
+feature,drop_in_avg_precision,label
+since_improvement,0.025,Time since last major improvement
+pm,0.0234,Evening-rush availability
+avail,0.0166,Availability this month
+avail_mean_12,0.0113,"Availability, 12-month average"
+scheduled,0.0038,Planned outages this month
+bad_months_12,0.0029,Bad months in the past year
+avail_min_12,0.0028,Worst month in the past year
+age_years,0.0023,Years since installation
+avail_mean_6,0.0018,"Availability, 6-month average"
+target_month_of_year,0.0016,Month of the year
+borough_code,0.0007,Borough
+months_observed,0.0006,Months on record
+is_elevator,0.0006,Elevator (vs. escalator)
+am,0.0003,Morning-rush availability
+months_since_bad,0.0002,Months since last bad month
+avail_vs_12,0.0001,This month vs. its 12-month average
+unsched_mean_6,0.0001,"Breakdowns, 6-month average"
+exposed_to_weather,0.0001,Exposed to weather
+entrapments,-0.0,Entrapments this month
+third_party,-0.0,"Run by a third party, not NYCT"
+street_access,-0.0,Street-level machine
+avail_mean_3,-0.0003,"Availability, 3-month average"
+unscheduled,-0.0003,Breakdowns this month
+unsched_mean_12,-0.0004,"Breakdowns, 12-month average"
+complex_bad_share,-0.0005,Other machines at the station out this month
+unsched_mean_3,-0.0012,"Breakdowns, 3-month average"

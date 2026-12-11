@@ -1,9 +1,10 @@
 # UpLift
 
-Model that predicts SEPTA elevator and escalator failures 30 days ahead (XGBoost), from the Equitech Futures CTI 2026 cohort, plus a real-world SEPTA elevator outage log and Elevator Watch, a static page that shows it (`elevator-watch/`, served by GitHub Pages from `main`).
+Model that predicts elevator and escalator failures a month ahead (XGBoost), from the Equitech Futures CTI 2026 cohort, now trained and tested on the MTA's real records, plus a real-world SEPTA elevator outage log and Elevator Watch, a static page that shows it (`elevator-watch/`, served by GitHub Pages from `main`).
 
 ## Commands
-- `python3 -m unittest discover tests`: tests for the outage logger. Run after changing `scripts/`.
+- `python3 -m unittest discover tests`: tests for the outage logger, the MTA feature builder (including a no-leakage check) and the README's real-data numbers. Run after changing `scripts/`.
+- `python3 scripts/fetch_mta.py`: refresh the MTA snapshots in `data/mta/` (needs data.ny.gov). `python3 scripts/train_mta.py`: rebuild `outputs/mta/` from them (about 15 seconds, repeatable). If the numbers change, update the README's real-data section in the same commit.
 - `python3 scripts/log_septa_elevators.py`: standard library only. The `septa-elevator-log` workflow runs it on a schedule and commits to `data/septa-elevator/`, so pull before you push.
 - `node --test elevator-watch/tests/*.test.js`: Elevator Watch logic, the real log, EN/ES parity and copy rules. Run after changing `elevator-watch/`.
 - `node .github/a11y/axe-check.mjs`: accessibility check (WCAG 2.2 AA) on Elevator Watch; runs on every pull request.
@@ -11,7 +12,8 @@ Model that predicts SEPTA elevator and escalator failures 30 days ahead (XGBoost
 
 ## Rules
 - Elevator Watch: every string in `elevator-watch/i18n.js` in English and Spanish; logic in `core.js` (pure, tested), DOM in `app.js`; colors only from the legal pairings in `styles.css`. Durations are always ranges, and the page must say how far apart checks really are. No new outside hosts without updating the CSP.
-- The model is trained on synthetic data. Every metric and chart must say so until real outage data replaces it.
+- Two models live here. `outputs/mta/` is trained and tested on real MTA data, split by time (train to 2022, tune on 2023, test from 2024); never tune on the test months, and always report it next to the two no-model rules. The notebooks and `outputs/*.png|pkl` are the synthetic prototype: every metric and chart from them must say it is synthetic.
+- Don't claim UpLift works for SEPTA until it has been tested on SEPTA data.
 - `outputs/*.pkl` were saved with scikit-learn 1.8.0, which is pinned in `requirements.txt`. Only load pickles this project made; pickle files can run code when loaded.
 - Never edit the outage log by hand. It is a record of what SEPTA's feed reported.
 - Every statistic in the README and docs needs a citation.

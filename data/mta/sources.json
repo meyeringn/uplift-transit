@@ -1,0 +1,18 @@
+{
+  "availability": {
+    "id": "rc78-7x78",
+    "title": "MTA NYCT Subway Elevator and Escalator Availability: Beginning 2015",
+    "page": "https://data.ny.gov/d/rc78-7x78",
+    "csv": "https://data.ny.gov/api/views/rc78-7x78/rows.csv?accessType=DOWNLOAD",
+    "fetched_utc": "2026-12-11T11:34:50Z",
+    "bytes": 18479636
+  },
+  "inventory": {
+    "id": "94fv-bak7",
+    "title": "MTA Subway Elevator and Escalator Asset Inventory",
+    "page": "https://data.ny.gov/d/94fv-bak7",
+    "csv": "https://data.ny.gov/api/views/94fv-bak7/rows.csv?accessType=DOWNLOAD",
+    "fetched_utc": "2026-12-11T11:34:50Z",
+    "bytes": 469039
+  }
+}

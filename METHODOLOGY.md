@@ -159,3 +159,21 @@ The goal is not perfection. The goal is that fewer Disabled riders show up to a 
 
 *UpLift — Equitech Futures Civic Tech Institute, CTI 2026 · Philadelphia, PA*  
 *Nico Meyering, MPA · [LinkedIn](https://www.linkedin.com/in/nicolasmeyering)*
+
+-----
+
+## Real-Data Evaluation: MTA New York City Subway (December 2026)
+
+The prototype above was built on synthetic data. UpLift is now trained and tested on the MTA's own monthly records for every subway elevator and escalator ([data.ny.gov rc78-7x78](https://data.ny.gov/d/rc78-7x78), from January 2015), joined to the MTA's [asset inventory](https://data.ny.gov/d/94fv-bak7). The code is `scripts/mta_features.py` and `scripts/train_mta.py`. Results are in `outputs/mta/metrics.json` and the README.
+
+**Unit and label.** One row per machine per month. The main label asks whether the machine's 24-hour availability next month falls below 90%, meaning it is out roughly three days or more. A second label asks whether it has three or more unscheduled outages next month. The label comes from the next calendar month only. If that month is missing, the row has no label.
+
+**No peeking.** Every feature uses months up to and including the current one: this month's outages and availability; rolling 3-, 6- and 12-month averages; bad months in the past year; months since the last bad month; time since the last major improvement; age from the inventory; whether the machine is outdoors or at street level; and the share of other machines at the same station complex that were out this month. A test changes only the month being predicted and checks that no feature moves.
+
+**Split by time, not at random.** A random split would let the model learn from a machine's future and test on its past. Instead it is trained on target months through December 2022. The number of trees and the alert threshold are chosen on 2023. It is tested once on January 2024 onward.
+
+**Why no SMOTE here.** The synthetic prototype used SMOTE. With real, time-ordered data, inventing synthetic rows would blur the time split. The model is trained on the real class balance instead. The asymmetric cost of a missed failure is handled where it belongs: in the alert threshold, chosen on 2023 to maximise F2, and in the "check the riskiest 10% each month" view.
+
+**Compared with no-model rules.** A model is only worth running if it beats what an agency could do with a spreadsheet. Every result is reported next to two rules: rank machines by last month's availability, and rank them by bad months in the past year (for the breakdown label, last month's breakdowns and the 12-month average).
+
+**Limits.** This is New York data, so how well it carries over to SEPTA is unknown until it is tested on SEPTA records. The inventory is a current snapshot, so it gives replaced machines their newest installation date. The data is monthly. Planned work counts as an outage, because a closed elevator strands a rider either way.
