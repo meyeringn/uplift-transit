@@ -108,6 +108,8 @@ UpLift now records **real elevator outages** from SEPTA's public elevator outage
 
 **Why this matters:** the model above is trained on synthetic data. After a few months, this log will give real outage frequency and duration for every SEPTA elevator. That's the outcome label UpLift needs for training on real data, and the evidence advocates need to show which stations strand Disabled riders most often.
 
+[![A dark station-sign card with an amber stripe and a simple elevator icon, reading: Elevator Watch, SEPTA. Which SEPTA elevators are out right now, and which keep breaking?](elevator-watch/og-image.png)](https://meyeringn.github.io/uplift-transit/elevator-watch/)
+
 **See it: [Elevator Watch](https://meyeringn.github.io/uplift-transit/elevator-watch/)** shows which elevators were out at the last check, outages by line and station, elevators that failed more than once, and every outage logged, in English and Spanish. It reads the two CSV files above straight from this repository, so it updates every time the logger commits. Code: `elevator-watch/`. Tests: `node --test elevator-watch/tests/*.test.js`.
 
 Run it yourself: `python3 scripts/log_septa_elevators.py`. Tests: `python3 -m unittest discover tests`.
