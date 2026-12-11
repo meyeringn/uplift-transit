@@ -1,0 +1,19 @@
+# Changelog
+
+Notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and each version matches a tag on [GitHub Releases](https://github.com/meyeringn/uplift-transit/releases).
+
+## [Unreleased]
+
+- Pin every GitHub Action to an exact commit, add an OpenSSF Scorecard check, a standard row of README badges, and this changelog.
+- Add a share image for Elevator Watch (#11, 2026-12-11)
+- Train and test UpLift on real MTA elevator and escalator data (#12, 2026-12-11)
+- Data workflow: run its push trigger on main only (#9, 2026-12-10)
+- Add Elevator Watch: a public page for the SEPTA elevator outage log (#10, 2026-12-10)
+- Start logging real SEPTA elevator outages (#7, 2026-11-30). It was scheduled every 30 minutes; GitHub ran it about every 10 hours in practice (see the README).
+
+## [v0.1-design-memo] - 2026-05-25
+
+Initial design memo, feature schema, data strategy, and equity framework. Implementation phase pending partner and funding.
+
+[Unreleased]: https://github.com/meyeringn/uplift-transit/compare/v0.1-design-memo...HEAD
+[v0.1-design-memo]: https://github.com/meyeringn/uplift-transit/releases/tag/v0.1-design-memo

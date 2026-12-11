@@ -1,5 +1,7 @@
 # UpLift
 
+[![Model tests](https://github.com/meyeringn/uplift-transit/actions/workflows/mta-model.yml/badge.svg)](https://github.com/meyeringn/uplift-transit/actions/workflows/mta-model.yml) [![Elevator Watch tests](https://github.com/meyeringn/uplift-transit/actions/workflows/elevator-watch.yml/badge.svg)](https://github.com/meyeringn/uplift-transit/actions/workflows/elevator-watch.yml) [![Accessibility check](https://github.com/meyeringn/uplift-transit/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/uplift-transit/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/uplift-transit/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/uplift-transit) [![License](https://img.shields.io/github/license/meyeringn/uplift-transit)](LICENSE.md) [![Latest release](https://img.shields.io/github/v/release/meyeringn/uplift-transit?label=release)](https://github.com/meyeringn/uplift-transit/releases/latest)
+
 ### Predicting Transit Accessibility Failures Before They Strand a Rider
 
 [![Status](https://img.shields.io/badge/status-tested%20on%20real%20MTA%20data-green)](https://github.com/meyeringn/uplift-transit)
@@ -195,7 +197,6 @@ Every prediction model makes two kinds of mistakes. UpLift’s design is shaped 
 |------------------|----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
 |**False Positive**|We flag equipment as at-risk. It does not break.    |Wasted service call: ~$500–$2,000. Recoverable. No one is harmed.                                                                   |
 |**False Negative**|We miss a failure. Equipment breaks without warning.|A Disabled rider is stranded. Repeated patterns trigger ADA enforcement. Settlements have reached nine figures. **Not recoverable.**|
-
 
 > **A false negative is categorically worse than a false positive.** Every technical decision in UpLift — the decision threshold (0.30, not 0.50), class weighting, SMOTE oversampling, F2-Score as the headline metric — reflects that asymmetry explicitly.
 
