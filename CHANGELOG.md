@@ -4,6 +4,7 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+- Schedule the SEPTA outage logger every 15 minutes instead of every 30. GitHub's real run rate decides the true gap, and Elevator Watch keeps reporting it.
 - Pin every GitHub Action to an exact commit, add an OpenSSF Scorecard check, a standard row of README badges, and this changelog.
 - Add a share image for Elevator Watch (#11, 2026-12-11)
 - Train and test UpLift on real MTA elevator and escalator data (#12, 2026-12-11)
