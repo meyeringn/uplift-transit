@@ -4,6 +4,9 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+- Elevator Watch: a new look. Every elevator that is out is a shut door with a notice taped to it and a tally mark for each day the log can prove. A new chart shows every elevator in the log, day by day. Fonts are now self-hosted, so the page no longer contacts Google.
+- Elevator Watch: say that the model is trained and tested on real MTA data and has not been tested on SEPTA. The page still said "synthetic data" after #12.
+- Elevator Watch: "at least" durations now round down, so the page never claims more time than the log shows.
 - Pin every GitHub Action to an exact commit, add an OpenSSF Scorecard check, a standard row of README badges, and this changelog.
 - Add a share image for Elevator Watch (#11, 2026-12-11)
 - Train and test UpLift on real MTA elevator and escalator data (#12, 2026-12-11)

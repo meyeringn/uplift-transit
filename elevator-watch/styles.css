@@ -1,102 +1,209 @@
-/* Elevator Watch: wayfinding-sign look. High contrast, big numbers, nothing carried by colour alone.
+/* Elevator Watch: the lobby. A red tiled wall, a row of closed steel doors, and a paper
+   notice taped to each one, because that is how a rider finds out an elevator is dead.
    Legal colour pairings (computed, WCAG):
-     --ink on --paper 16.5:1 · --ink on --white 18.0:1 · --muted on --paper 7.5:1
-     --link on --paper 7.0:1 · --ink on --amber 11.7:1 · --white on --sign 16.0:1
-     --amber on --sign 10.5:1 · --border on --paper 3.9:1 (UI only) · bar --ink on --track 13.7:1
-   --amber is NEVER text on a light background (1.4:1). Use it only as a fill behind --ink. */
+     --white on --tile 5.5:1 and on --tile-2 6.4:1 · --ink on --floor 14.4:1 · --ink on --steel 10.7:1
+     --ink on --white 17.8:1 · --muted on --floor 7.1:1 · --muted on --white 8.7:1
+     --tile-2 on --floor 5.2:1 and on --white 6.4:1 (links) · --lit on --ink 12.3:1
+     --edge on --floor 4.0:1 (UI lines only)
+   --lit (the lit call button) is never text on a light background. --ink is never text on the tile. */
+@font-face { font-family: 'Anybody'; src: url('fonts/anybody-latin-wdth-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+
 :root {
-  --ink: #14171a;
-  --paper: #f7f5ef;
+  --tile: #c5301a;
+  --tile-2: #b32a16;
+  --grout: #a32511;
+  --steel: #c3cace;
+  --steel-2: #b4bcc1;
+  --floor: #e4e8ea;
   --white: #ffffff;
-  --muted: #4a5058;
-  --link: #0b5d63;
-  --amber: #ffc94a;
-  --sign: #1d2227;
-  --border: #767b82;
-  --track: #e4e0d6;
-  --display: 'Overpass', 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ink: #16181b;
+  --muted: #464c52;
+  --edge: #6b7278;
+  --lit: #ffd23f;
+  --sign: 'Anybody', 'Arial Narrow', system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 var(--body); }
-.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
-a { color: var(--link); text-underline-offset: 0.15em; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--amber); }
-.sign :focus-visible { outline-color: var(--amber); box-shadow: none; }
-
-.skip { position: absolute; left: 1rem; top: -4rem; background: var(--amber); color: var(--ink); padding: 0.75rem 1rem; font-weight: 700; z-index: 10; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--floor); color: var(--ink); font: 1.125rem/1.5 var(--body); }
+.wrap { max-width: 82rem; margin: 0 auto; padding: 0 clamp(1.1rem, 3.5vw, 3rem); }
+a { color: var(--tile-2); text-underline-offset: 0.15em; text-decoration-thickness: 0.08em; }
+a:hover { text-decoration-thickness: 0.16em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--lit); }
+.skip { position: absolute; left: 1rem; top: -5rem; background: var(--lit); color: var(--ink); padding: 0.75rem 1rem; font-weight: 700; z-index: 10; }
 .skip:focus { top: 1rem; }
-
-/* The header reads like a station sign: dark panel, amber stripe. */
-.sign { background: var(--sign); color: var(--white); border-bottom: 8px solid var(--amber); padding: 1rem 0 2rem; }
-.sign-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.eyebrow { margin: 0; font-weight: 700; letter-spacing: 0.04em; color: var(--amber); }
-h1 { font: 800 clamp(2.5rem, 7vw, 4.5rem)/1 var(--display); margin: 1.5rem 0 0.75rem; letter-spacing: -0.01em; }
-.tagline { font-size: clamp(1.15rem, 2.4vw, 1.5rem); margin: 0; max-width: 40rem; }
-.lang { font: 700 1rem var(--body); background: transparent; color: var(--white); border: 2px solid var(--white); padding: 0.5rem 1rem; min-height: 44px; cursor: pointer; }
-.lang:hover { background: var(--white); color: var(--sign); }
-
-main { padding: 2rem 0 3rem; }
 main:focus { outline: none; }
-.intro { font-size: 1.15rem; max-width: 44rem; margin: 0 0 1rem; }
-.status { color: var(--muted); margin: 0 0 1rem; }
-.block { margin-top: 3rem; }
-h2 { font: 800 clamp(1.5rem, 3vw, 2rem)/1.15 var(--display); margin: 0 0 0.75rem; }
-.lede { font-size: 1.2rem; font-weight: 700; margin: 0 0 1rem; }
-.sub { color: var(--muted); margin: 0 0 1rem; }
+h1, h2, h3, p { margin: 0; }
 
-/* Out now: each elevator is a card with a stop-sign marker and a word, never colour alone. */
-.now { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
-.now li { background: var(--white); border: 2px solid var(--ink); border-left: 12px solid var(--ink); padding: 1rem 1.25rem; }
-.now .station { font: 800 1.35rem/1.2 var(--display); margin: 0; }
-.now .meta { margin: 0.25rem 0 0.5rem; color: var(--muted); }
-.badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--amber); color: var(--ink); font-weight: 700; padding: 0.15rem 0.6rem; border: 2px solid var(--ink); font-size: 0.95rem; }
-.badge svg { width: 0.9rem; height: 0.9rem; flex: none; }
-.now .msg { margin: 0.5rem 0; }
-.now .since { margin: 0 0 0.5rem; font-size: 0.95rem; }
+/* ── The wall: running-bond tile, drawn as one small repeating picture ── */
+.wall {
+  background: var(--tile) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='56'%3E%3Cpath fill='%23b32a16' d='M0 0h56v28H0zM28 28h56v28H28z' opacity='.45'/%3E%3Cpath fill='none' stroke='%23a32511' stroke-width='2' d='M0 1h112M0 29h112M1 0v28M57 0v28M29 28v28M85 28v28'/%3E%3C/svg%3E");
+  color: var(--white);
+}
+.wall :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 6px var(--ink); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.1rem; }
+.owner { font-weight: 600; }
+.lang { font: 700 1rem var(--body); background: var(--white); color: var(--ink); border: 0; border-radius: 999px; padding: 0.5rem 1.2rem; min-height: 44px; cursor: pointer; flex: none; }
+.lang:hover { background: var(--ink); color: var(--white); }
 
-/* Big numbers, like a departure board. */
-.stats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 0; }
-.stats li { background: var(--white); border-top: 6px solid var(--ink); padding: 1rem 1.25rem; }
-.stats .big { display: block; font: 800 3rem/1 var(--display); font-variant-numeric: tabular-nums; }
-.stats .what { display: block; margin-top: 0.4rem; font-weight: 700; }
+/* The name is set as tall and narrow as the thing it watches. */
+h1 { font: 800 clamp(5.1rem, 18.4vw, 16.2rem)/0.8 var(--sign); font-stretch: 50%; letter-spacing: 0.022em; word-spacing: -0.06em; margin: 0.14em 0 0.14em -0.02em; }
+.masthead { padding-bottom: 2.5rem; }
+@media (max-width: 39.99rem) {
+  h1 { font-size: 35vw; margin-top: 0.22em; }
+  .door .leaf { padding-bottom: 1.5rem; }
+}
+.said { display: grid; gap: 1rem 3rem; }
+.tagline { font: 700 clamp(1.5rem, 2.6vw, 2.15rem)/1.15 var(--body); max-width: 22ch; }
+.intro { max-width: 40rem; font-size: 1.15rem; }
+@media (min-width: 56rem) { .said { grid-template-columns: auto 1fr; align-items: start; } }
 
-.two { display: grid; gap: 0 2.5rem; grid-template-columns: 1fr; }
-@media (min-width: 56rem) { .two { grid-template-columns: 1fr 1fr; } }
+/* ── The lobby ── */
+.lobby { padding-top: 0.5rem; }
+h2 { font: 800 clamp(1.9rem, 3.6vw, 2.9rem)/1 var(--sign); font-stretch: 78%; letter-spacing: -0.01em; text-wrap: balance; }
+.lede { font-weight: 700; font-size: 1.2rem; margin-top: 0.6rem; }
+.status { margin: 0.2rem 0 0; }
+.status.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.doors { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 2.25rem clamp(1rem, 2.2vw, 2rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); align-items: end; }
+.door { display: flex; flex-direction: column; height: 100%; justify-content: flex-end; }
+.plate { background: var(--ink); color: var(--white); font: 700 1.35rem/1.1 var(--sign); font-stretch: 78%; padding: 0.6rem 0.8rem 0.65rem; margin-bottom: 0.6rem; }
+/* Two leaves, shut. The seam down the middle is the whole point. */
+.leaf { flex: 1; position: relative; border: 9px solid var(--ink); border-bottom: 0; padding: 1.5rem 0.9rem 4.5rem; background: linear-gradient(90deg, var(--steel) 0 calc(50% - 1.5px), var(--ink) calc(50% - 1.5px) calc(50% + 1.5px), var(--steel-2) calc(50% + 1.5px)); }
+.notice { position: relative; background: var(--white); color: var(--ink); padding: 1.35rem 1rem 1rem; transform: rotate(-1.1deg); }
+.door:nth-child(3n+2) .notice { transform: rotate(0.9deg); }
+.door:nth-child(4n+3) .notice { transform: rotate(-0.4deg); }
+.notice::before { content: ""; position: absolute; top: -0.65rem; left: 50%; width: 5rem; height: 1.3rem; margin-left: -2.5rem; background: var(--lit); transform: rotate(-2deg); }
+.notice > * + * { margin-top: 0.5rem; }
+.notice a, .badge + * a { display: inline-block; padding: 0.15rem 0; }
+.badge { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; color: var(--tile-2); }
+.badge svg { width: 0.95rem; height: 0.95rem; flex: none; }
+.howlong { font: 800 clamp(1.75rem, 2.7vw, 2.2rem)/0.98 var(--sign); font-stretch: 62%; letter-spacing: 0.01em; text-wrap: balance; }
+.tally { display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; color: var(--ink); }
+.tally svg { height: 1.7rem; width: auto; display: block; }
+.where { font-weight: 700; }
+.since { color: var(--muted); font-size: 1rem; }
+.floor { height: 1.6rem; background: var(--ink); border-top: 5px solid var(--edge); }
 
-table { border-collapse: collapse; width: 100%; background: var(--white); }
-caption { text-align: start; color: var(--muted); padding: 0 0 0.5rem; }
-th, td { text-align: start; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-thead th { border-bottom: 3px solid var(--ink); font-weight: 700; }
+/* ── Inside the car: button panel beside the floors ── */
+.car { display: grid; gap: 0 3.5rem; padding-top: 2.5rem; padding-bottom: 4rem; }
+.panel ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.panel a { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.35rem 1rem 0.35rem 0.4rem; color: var(--ink); font-weight: 700; text-decoration: none; border-radius: 999px; }
+.panel a:hover { text-decoration: underline; }
+.btn-dot { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--white); border: 3px solid var(--ink); flex: none; position: relative; }
+.btn-dot::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 2px solid var(--edge); }
+.panel a[aria-current] .btn-dot { background: var(--lit); }
+.panel a[aria-current] .btn-dot::after { border-color: var(--ink); background: var(--ink); inset: 8px; }
+.panel a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
+.floors { min-width: 0; }
+@media (min-width: 64rem) {
+  .car { grid-template-columns: 12rem minmax(0, 1fr); }
+  .panel { position: sticky; top: 1.5rem; align-self: start; background: var(--steel); border: 3px solid var(--ink); padding: 1rem 0.75rem; }
+  .panel ul { display: grid; gap: 0.35rem; }
+}
+
+.block { margin-top: 4.5rem; }
+.floors > .block:first-child { margin-top: 0; }
+@media (max-width: 63.99rem) { .floors > .block:first-child { margin-top: 2.5rem; } }
+h3 { font: 800 1.5rem/1.1 var(--sign); font-stretch: 78%; margin-top: 3rem; }
+.sub { color: var(--muted); max-width: 44rem; margin-top: 0.5rem; }
+
+.tallies { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.5rem 1.25rem; }
+.tallies .big { display: block; font: 900 clamp(4.5rem, 9vw, 7.5rem)/0.8 var(--sign); font-stretch: 50%; letter-spacing: 0.02em; }
+.tallies .what { display: block; margin-top: 0.7rem; font-weight: 600; line-height: 1.25; max-width: 11rem; }
+
+/* ── The shafts: one strip per elevator, time running down it ── */
+.key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; padding: 0; margin: 1rem 0 1.25rem; font-weight: 600; }
+.key li { display: flex; align-items: center; gap: 0.5rem; }
+.swatch { width: 1.5rem; height: 1.2rem; border: 2px solid var(--ink); }
+.sure { background: var(--ink); }
+.maybe { background: repeating-linear-gradient(135deg, var(--ink) 0 2px, var(--white) 2px 6px); }
+.shafts { --n: 1; }
+.seg { position: absolute; }
+.track { position: relative; background: var(--white); }
+.track.out-now { box-shadow: inset 0 0 0 2px var(--tile-2); }
+
+/* Phones: shafts lie on their side so station names stay readable. */
+.shaft-line { margin-bottom: 1.5rem; }
+.shaft-line-name { font-weight: 700; margin-bottom: 0.4rem; }
+.stn { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.75rem; align-items: center; padding: 3px 0; }
+.stn-name { font-size: 0.95rem; line-height: 1.15; }
+.tracks { display: grid; gap: 3px; }
+.track { height: 16px; }
+.seg { top: 0; bottom: 0; left: min(calc(var(--a) * 100%), calc(100% - 3px)); width: max(3px, calc((var(--b) - var(--a)) * 100%)); }
+.axis { position: relative; height: 1.6rem; margin-left: 8.75rem; font-size: 0.9rem; color: var(--muted); }
+.axis span { position: absolute; left: calc(var(--at) * 100%); transform: translateX(-50%); white-space: nowrap; }
+.axis span:first-child { transform: none; }
+.axis span:last-child { transform: translateX(-100%); }
+
+@media (max-width: 47.99rem) { .axis span:nth-child(even) { display: none; } }
+
+/* Where there's room, the shafts stand up. app.js adds .upright only when every shaft fits. */
+.shafts.upright { display: flex; align-items: flex-end; gap: 1rem; }
+.upright .axis { height: 25rem; width: 3.6rem; margin: 0; flex: none; }
+.upright .axis span, .upright .axis span:first-child, .upright .axis span:last-child { left: auto; right: 0; top: calc(var(--at) * 100%); transform: translateY(-50%); }
+.upright .axis span:first-child { transform: none; }
+.upright .axis span:last-child { transform: translateY(-100%); }
+.upright .shaft-line { display: flex; align-items: flex-end; gap: 0.3rem; margin: 0; flex: var(--n) 1 0; position: relative; padding-top: 3.2rem; }
+.upright .shaft-line-name { position: absolute; top: 0; left: 0; margin: 0; font-size: 0.95rem; line-height: 1.15; width: max-content; max-width: max(100%, 5rem); }
+/* A line with only a few shafts stands its name up too, so it can't run off the page. */
+.upright .few { padding-top: 0; min-width: 2.6rem; }
+.upright .few .shaft-line-name { position: static; writing-mode: vertical-rl; transform: rotate(180deg); align-self: flex-end; height: 25rem; font-size: 0.95rem; }
+.upright .stn { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 0.4rem; padding: 0; flex: var(--n) 1 0; min-width: 1.15rem; }
+.upright .stn-name { writing-mode: vertical-rl; transform: rotate(180deg); align-self: center; white-space: nowrap; text-align: start; }
+.upright .tracks { display: flex; gap: 2px; height: 25rem; }
+.upright .track { height: auto; flex: 1; min-width: 9px; }
+.upright .seg { left: 0; right: 0; bottom: auto; width: auto; top: min(calc(var(--a) * 100%), calc(100% - 3px)); height: max(3px, calc((var(--b) - var(--a)) * 100%)); }
+
+.two { display: grid; gap: 0 3rem; }
+@media (min-width: 60rem) { .two { grid-template-columns: 1fr 1fr; } }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: start; padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 2px solid var(--steel); vertical-align: top; }
+thead th, thead td { border-bottom: 3px solid var(--ink); font-weight: 700; padding-top: 1rem; }
+tbody th { font-weight: 700; }
 .num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.units tbody .num { font: 900 1.7rem/1 var(--sign); font-stretch: 62%; }
+.units tbody th { border-bottom: 0; padding-bottom: 0.25rem; }
+.units tbody .num { border-bottom: 0; padding-bottom: 0.25rem; }
+/* One small shut door per outage. The number above says the same thing. */
+.units .pic td { padding-top: 0; }
+.unit-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.unit { width: 19px; height: 25px; border: 3px solid var(--ink); border-bottom: 0; background: linear-gradient(90deg, var(--tile) 0 6px, var(--white) 6px 7px, var(--tile) 7px); }
+.unit-bar { height: 20px; background: var(--tile-2); }
 
-/* A bar is a picture of the number beside it, never the only way to read it. */
-.bars td.barcell { width: 45%; }
-.bar { background: var(--track); height: 1.1rem; }
-.bar span { display: block; height: 100%; background: var(--ink); }
+.repeats { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0 3rem; }
+@media (min-width: 60rem) { .repeats { grid-template-columns: 1fr 1fr; } }
+.repeats li { display: grid; grid-template-columns: 4.4rem 1fr; gap: 0 1rem; align-items: start; padding: 0.9rem 0; border-top: 2px solid var(--steel); }
+.repeats .none { display: block; }
+.repeats .times { font: 900 2.9rem/0.85 var(--sign); font-stretch: 50%; }
+.repeats .times small { display: block; font: 600 0.95rem/1.2 var(--body); margin-top: 0.4rem; }
+.repeats strong { display: block; font-size: 1.15rem; }
 
-.repeats { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
-.repeats li { background: var(--white); border: 2px solid var(--ink); padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; justify-content: space-between; }
-.repeats .times { font: 800 1.35rem var(--display); }
-
-.filter { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.filter { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 1.25rem; }
 .filter label { font-weight: 700; }
-select { max-width: 100%; font: 1rem var(--body); min-height: 44px; padding: 0.4rem 0.75rem; border: 2px solid var(--ink); background: var(--white); color: var(--ink); }
-.table-scroll { overflow-x: auto; }
-.table-scroll:focus-visible { outline-offset: 0; }
-.log { min-width: 46rem; }
-.still { font-weight: 700; }
+select { max-width: 100%; font: 1rem var(--body); min-height: 48px; padding: 0.4rem 0.75rem; border: 3px solid var(--ink); border-radius: 0; background: var(--white); color: var(--ink); }
+.table-scroll { overflow: auto; max-height: 38rem; margin-top: 0.5rem; border-bottom: 3px solid var(--ink); }
+.log thead th { position: sticky; top: 0; background: var(--floor); box-shadow: inset 0 -3px 0 var(--ink); border-bottom: 0; }
+.table-scroll:focus-visible { outline-offset: -3px; box-shadow: none; }
+.log { min-width: 50rem; }
+.log th, .log td { padding-right: 1rem; }
+.still { font-weight: 700; color: var(--tile-2); }
 
-.about p { max-width: 46rem; }
-.links { padding-inline-start: 1.25rem; }
-.links li { margin: 0.4rem 0; }
-.foot { border-top: 2px solid var(--ink); padding-top: 1rem; padding-bottom: 2rem; color: var(--muted); }
+.about p { max-width: 44rem; margin-top: 1rem; }
+.links { padding-inline-start: 1.25rem; margin: 1.25rem 0 0; }
+.links li { margin: 0.5rem 0; }
+.foot { background: var(--ink); color: var(--white); padding: 1.75rem 0 2.25rem; }
+.foot p { max-width: 50rem; }
 
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (forced-colors: active) {
+  .leaf, .notice, .plate, .panel, .unit { border: 2px solid CanvasText; }
+  .sure, .maybe, .unit, .btn-dot, .swatch { forced-color-adjust: none; }
+}
 @media print {
-  .sign { background: none; color: var(--ink); border-bottom-width: 4px; }
-  .eyebrow { color: var(--ink); }
-  .lang, .skip, .filter { display: none; }
-  .table-scroll { overflow: visible; }
+  .wall { background: none; color: var(--ink); }
+  .lang, .skip, .filter, .panel, .floor { display: none; }
+  .notice { transform: none !important; }
+  .table-scroll { overflow: visible; max-height: none; }
 }

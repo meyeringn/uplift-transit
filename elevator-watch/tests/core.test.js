@@ -52,6 +52,29 @@ test('rounding never claims more precision than the data', () => {
   assert.deepEqual(core.roundHours(0.4), { n: 0, unit: 'lessThanHour' });
   assert.deepEqual(core.roundHours(9.6), { n: 10, unit: 'hours' });
   assert.deepEqual(core.roundHours(60), { n: 3, unit: 'days' });
+  assert.deepEqual(core.roundHours(450, Math.floor), { n: 18, unit: 'days' }); // 18.75 days is "at least 18"
+});
+
+test('tidy separates notes the feed ran together and drops stray HTML', () => {
+  assert.equal(core.tidy('No access to/from stationNo access to/from Trolley Lines'), 'No access to/from station. No access to/from Trolley Lines');
+  assert.equal(core.tidy('Street to Tracks 3 & 4<br /> (10th & Filbert)'), 'Street to Tracks 3 & 4 (10th & Filbert)');
+});
+
+test('tally marks count only the whole days the log can prove', () => {
+  assert.equal(core.provenDays({ minHours: 23.9 }), 0);
+  assert.equal(core.provenDays({ minHours: 49 }), 2);
+});
+
+test('the day-by-day chart keeps every outage in range and in station order', () => {
+  const row = (station, first, last, back) => ROW({ outage_id: `Market Frankford Line | ${station} | E`, line: 'Market Frankford Line', station, first_seen_utc: first, last_confirmed_out_utc: last, resolved_seen_utc: back });
+  const s = core.summarize([
+    row('Tioga', '2026-12-01T00:00:00Z', '2026-12-02T00:00:00Z', '2026-12-03T00:00:00Z'),
+    row('52nd St', '2026-12-04T00:00:00Z', '2026-12-04T00:00:00Z', '2026-12-05T00:00:00Z'),
+  ], []);
+  const c = core.shafts(s);
+  assert.deepEqual(c.lines[0].stations.map((x) => x.name), ['52nd St', 'Tioga']);
+  assert.deepEqual(c.lines[0].stations[1].elevators[0].outages, [{ a: 0, b: 0.25, c: 0.5 }]);
+  assert.equal(core.shafts(s, 1).lines[0].count, 1); // a one-day window drops the older outage
 });
 
 test('the real log parses and every row has the fields the page needs', () => {
@@ -66,6 +89,8 @@ test('the real log parses and every row has the fields the page needs', () => {
   const s = core.summarize(out, cov);
   assert.equal(s.total, out.length);
   assert.ok(s.medianGapHours > 0);
+  const drawn = core.shafts(s, 100000).lines.reduce((n, l) => n + l.count, 0);
+  assert.equal(drawn, s.elevators);
 });
 
 test('every English string has a Spanish string', () => {
