@@ -104,13 +104,72 @@
   }
 
   // "about 9 hours", "about 2 days": rounded for people, never more precise than the data.
-  function roundHours(h) {
+  // "At least" is a promise, so it rounds down: pass Math.floor.
+  function roundHours(h, round = Math.round) {
     if (h < 1) return { n: 0, unit: 'lessThanHour' };
-    if (h < 48) return { n: Math.round(h), unit: 'hours' };
-    return { n: Math.round(h / 24), unit: 'days' };
+    if (h < 48) return { n: round(h), unit: 'hours' };
+    return { n: round(h / 24), unit: 'days' };
   }
 
-  const api = { parseCSV, episode, checkTimes, summarize, roundHours, median };
+  // SEPTA's feed sometimes runs two notes together or leaves an HTML break in a name.
+  // This tidies what people read. The log files keep exactly what the feed said.
+  function tidy(text) {
+    return String(text || '').replace(/<[^>]*>/g, ' ').replace(/([a-z])(No access|Use )/g, '$1. $2').replace(/\s+/g, ' ').trim();
+  }
+
+  // Station order along each line, so the day-by-day chart reads like a trip.
+  // West to east for the Market-Frankford Line, north to south for Broad Street.
+  // Anything not listed here goes after the ones that are, by name.
+  const ORDER = [
+    '69th St Transit Center', 'Millbourne', '63rd St', '60th St', '56th St', '52nd St', '46th St', '40th St', '34th St', '30th St',
+    '15th St', '13th St', '11th St', '8th-Market', '5th St', '2nd St', 'Spring Garden', 'Front-Girard', 'Berks', 'York-Dauphin',
+    'Huntingdon', 'Somerset', 'Kensington-Allegheny', 'Tioga', 'Erie-Torresdale', 'Church', 'Arrott Transit Center', 'Frankford Transit Center',
+  ];
+  const ORDER_BROAD = [
+    'Fern Rock Transit Center', 'Olney Transit Center', 'Logan', 'Wyoming', 'Hunting Park', 'Erie', 'Broad-Allegheny', 'North Philadelphia',
+    'Susquehanna-Dauphin', 'Cecil B. Moore', 'Girard', 'Fairmount', 'Broad-Spring Garden', 'Race-Vine', 'City Hall', 'Walnut-Locust',
+    'Lombard-South', 'Ellsworth-Federal', 'Tasker-Morris', 'Snyder', 'Oregon', 'NRG', '8th-Market',
+  ];
+  const place = (line, station) => {
+    const i = (/^Broad/.test(line) ? ORDER_BROAD : ORDER).indexOf(station);
+    return i < 0 ? 999 : i;
+  };
+
+  // The day-by-day chart. Each elevator is one shaft. Every outage is two parts:
+  // a to b is when the feed was seen listing it, b to c is when it came back, sometime.
+  // Positions run 0 (start of the window) to 1 (last check).
+  function shafts(s, maxDays = 30) {
+    const end = s.lastCheck;
+    const start = Math.max(s.loggingBegan, end - maxDays * 24 * HOUR);
+    const at = (ms) => Math.min(1, Math.max(0, (ms - start) / (end - start || 1)));
+    const lines = new Map();
+    for (const e of s.episodes) {
+      const stop = e.open ? e.lastConfirmed : e.backSeen;
+      if (stop < start) continue;
+      if (!lines.has(e.line)) lines.set(e.line, new Map());
+      const stations = lines.get(e.line);
+      if (!stations.has(e.station)) stations.set(e.station, new Map());
+      const lifts = stations.get(e.station);
+      if (!lifts.has(e.id)) lifts.set(e.id, { id: e.id, elevator: e.elevator, open: false, outages: [] });
+      const lift = lifts.get(e.id);
+      lift.open = lift.open || e.open;
+      lift.outages.push({ a: at(e.firstSeen), b: at(e.lastConfirmed), c: at(stop) });
+    }
+    return {
+      start, end,
+      lines: [...lines].map(([name, stations]) => ({
+        name,
+        stations: [...stations].map(([station, lifts]) => ({ name: station, elevators: [...lifts.values()] }))
+          .sort((x, y) => place(name, x.name) - place(name, y.name) || x.name.localeCompare(y.name)),
+      })).map((l) => ({ ...l, count: l.stations.reduce((n, st) => n + st.elevators.length, 0) }))
+        .sort((x, y) => y.count - x.count || x.name.localeCompare(y.name)),
+    };
+  }
+
+  // Whole days we can prove an elevator was out, for the tally marks on its notice.
+  const provenDays = (e) => Math.floor(e.minHours / 24);
+
+  const api = { parseCSV, episode, checkTimes, summarize, roundHours, median, tidy, shafts, provenDays };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.EWCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

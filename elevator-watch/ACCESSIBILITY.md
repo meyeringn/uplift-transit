@@ -15,10 +15,12 @@ Automated tools catch only some barriers. Disabled people still need to test.
 ## What's built in
 
 - A skip link, one `h1`, headings in order, and a `lang` attribute that switches with the language button.
-- Every chart is a real table with the number written out. The bars are a picture of that number, hidden from screen readers.
+- The counts by line and station are real tables with the number written out. The small doors under each one are a picture of that number, hidden from screen readers.
+- The day-by-day chart is a labelled image. Every outage in it is also in the "Every outage logged" table.
+- Tally marks repeat the number of days written above them, and are hidden from screen readers.
 - "Out now" is a word with a stop-sign shape, never colour alone.
 - Every text colour pair is computed at 4.5:1 or better (listed at the top of `styles.css`). UI borders are 3:1 or better.
-- Visible focus, 44px controls, no motion, and a print style.
+- Visible focus, 44px controls, and a print style. Nothing on the page moves by itself. Menu links scroll smoothly unless your device asks for reduced motion.
 - The loading and status line is a `role="status"` live region.
 
 ## Known issues
