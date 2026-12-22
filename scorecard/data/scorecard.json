@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "long_outage": "24-hour availability under 90%",
+    "flagged_share": 0.1,
+    "months_before_verdict": 6
+  },
+  "entries": [
+    {
+      "month": "2026-11",
+      "data_month": "2026-10",
+      "filed_utc": "2026-12-11T12:29:16Z",
+      "kind": "blind",
+      "machines": 698,
+      "flagged": 70,
+      "sha256": "373c56bb66457cc9df1ea8d85468646708239684713a8dc4078a7a5c648a17eb",
+      "months_ahead": 1,
+      "trained_through": "2026-10",
+      "evidence": "https://github.com/meyeringn/uplift-transit/blob/01fa18befa09dc37e3beaa90a99f238b4efd4927/outputs/mta/risk_latest.csv",
+      "result": null
+    }
+  ],
+  "totals": null
+}
