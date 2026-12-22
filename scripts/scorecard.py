@@ -184,6 +184,20 @@ def predict(F, table, trees):
     return latest, m.predict_proba(latest[F.FEATURES])[:, 1], str(lab["target_month"].max())
 
 
+def machine_names(raw_inv, names):
+    """Plain station names and where each machine goes, for the page only. Rewritten each run; never used in scoring."""
+    inv = {r["Equipment Code"]: r for r in csv.DictReader(io.StringIO(raw_inv.decode("utf-8")))}
+    rows = []
+    for code, station in sorted(zip(names["code"], names["station"])):
+        r = inv.get(code, {})
+        rows.append({"code": code, "station": (r.get("Station Description") or station).replace(" - Station", ""),
+                     "place": " ".join((r.get("Notes") or "").split()).rstrip(".")})
+    with open(DATA / "machines.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, ["code", "station", "place"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
 def file_forecast(ledger, month, data_month, rows, filed_utc, how):
     path = DATA / "forecasts" / f"{month}.csv"
     write_csv(path, COLUMNS, rows)
@@ -202,7 +216,8 @@ def save(ledger):
 def run():
     ledger, now = load_ledger(), datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     updated = data_updated()
-    F, clean, table, names = frames(download(DATASET), download("94fv-bak7"))
+    raw_inv = download("94fv-bak7")
+    F, clean, table, names = frames(download(DATASET), raw_inv)
     latest = str(clean["month"].max())
     for e in ledger["entries"]:
         if e["result"] or e["month"] > latest:
@@ -221,6 +236,7 @@ def run():
                    for r in filed if r["code"] in outcomes])
         e["result"] = {"scored_utc": now, "mta_data_updated_utc": updated, **score(filed, outcomes)}
         print(e["month"], json.dumps(e["result"]))
+    machine_names(raw_inv, names.sort_values("month").drop_duplicates("code", keep="last"))
     names = names[names["month"] == names["month"].max()]
     trees = {1: json.loads((ROOT / "outputs/mta/metrics.json").read_text())["primary"]["trees"], 2: json.loads(BACKTEST.read_text())["trees"]}
     for ahead in (1, 2):

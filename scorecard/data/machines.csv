@@ -1,0 +1,703 @@
+code,station,place
+EL100,149 St-Hostos,"149 St & Grand Concourse (SW corner) to mezzanine for 2, 4, and 5 service in all directions"
+EL101,149 St-Hostos,Transfer mezzanine to Woodlawn-bound 4 platform and Bronx-bound 2/5 platform
+EL102,149 St-Hostos,Transfer mezzanine to Manhattan-bound 4 platform and Manhattan-bound 2/5 platform
+EL103,191 St,191 St & St Nicholas Ave (SW corner) to mezzanine for service in both directions and access to passageway to Broadway & 191 St
+EL104,191 St,191 St & St Nicholas Ave (SW corner) to mezzanine for service in both directions and access to passageway to Broadway & 191 St
+EL105,191 St,191 St & St Nicholas Ave (SW corner) to mezzanine for service in both directions and access to passageway to Broadway & 191 St
+EL106,191 St,191 St & St Nicholas Ave (SW corner) to mezzanine for service in both directions and access to passageway to Broadway & 191 St
+EL107,181 St,mezzanine to bridge for service in both directions
+EL108,181 St,mezzanine to bridge for service in both directions
+EL109,181 St,mezzanine to bridge for service in both directions
+EL110,181 St,mezzanine to bridge for service in both directions
+EL1106,Spring St,Street to downtown C/E platform
+EL111,168 St,transfer mezzanine to overpass for 1 train service in both directions
+EL112,168 St,transfer mezzanine to overpass for 1 train service in both directions
+EL113,168 St,transfer mezzanine to overpass for 1 train service in both directions
+EL114,168 St,transfer mezzanine to overpass for 1 train service in both directions
+EL115,190 St,upper mezzanine (Fort Washington Av) to lower mezzanine for service in both directions and access to passageway to Bennett Ave & 190 St
+EL116,190 St,upper mezzanine (Fort Washington Av) to lower mezzanine for service in both directions and access to passageway to Bennett Ave & 190 St
+EL117,181 St,Upper mezzanine (184 St & Ft Washington Av) to lower mezzanine for service in both directions
+EL118,181 St,Upper mezzanine (184 St & Ft Washington Av) to lower mezzanine for service in both directions
+EL119,181 St,Upper mezzanine (184 St & Ft Washington Av) to lower mezzanine for service in both directions
+EL11X,Cortlandt St,West Concourse balcony to West Concourse with access to 1 service in both directions
+EL120,190 St,upper mezzanine (Fort Washington Av) to lower mezzanine for service in both directions and access to passageway to Bennett Ave & 190 St
+EL121,Pelham Bay Park,Amendola Plaza entrance (adjacent to Bruckner Expwy) to mezzanine for Manhattan-bound service
+EL122,Pelham Bay Park,mezzanine to Manhattan-bound platform
+EL123,175 St,177 St & Fort Washington Ave (NE corner) to mezzanine for service in both directions
+EL124,175 St,Mezzanine to platform for service in both directions
+EL125,125 St,125 St & Lexington Av (NE corner) to mezzanine for service in both directions
+EL126,125 St,Mezzanine to platforms for service in both directions
+EL127,Simpson St,Westchester Ave & Simpson St (SW corner) to Bronx-bound platform
+EL128,Simpson St,Westchester Ave & Simpson St (NE corner) to Manhattan-bound platform
+EL129,3 Av-149 St,3rd Ave & 149 St (SW corner) to Bronx-bound platform
+EL12X,Cortlandt St,West Concourse balcony to PATH level with access to 1 train service in both directions
+EL130,3 Av-149 St,Melrose Ave & 149 St (NW corner) to Manhattan-bound platform
+EL131,161 St-Yankee Stadium,161 St & River Ave (NE corner) to mezzanine to reach 4/B/D service in both directions
+EL132,161 St-Yankee Stadium,B/D mezzanine to Woodlawn-bound 4 platform and mezzanine for Manhattan-bound 4 service
+EL133,161 St-Yankee Stadium,mezzanine to Manhattan-bound 4 platform
+EL134,161 St-Yankee Stadium,mezzanine to Manhattan-bound B/D platform
+EL135,161 St-Yankee Stadium,Mezzanine to B/D platform for Bedford Pk Blvd and Norwood 205 St-bound service
+EL136,Pelham Pkwy,White Plains Rd & Pelham Pkwy South (SW corner) to mezzanine for service in both directions
+EL137,Pelham Pkwy,mezzanine to Manhattan-bound platform
+EL138,Pelham Pkwy,mezzanine to Wakefield 241 St-bound platform
+EL139,168 St,168 St & St Nicholas Ave (SE corner) to mezzanine for A/C service in both directions and access to non-ADA 1 line elevators
+EL13X,Cortlandt St,Oculus main level to PATH level with access to 1 train service in both directions
+EL140,168 St,mezzanine to platform for uptown A service and C terminal
+EL141,168 St,mezzanine to downtown A/C platform
+EL142,125 St,125 St & St Nicholas Ave (SW corner) to mezzanine for service in both directions
+EL143,125 St,Mezzanine to downtown platform
+EL144,125 St,mezzanine to uptown platform
+EL145,96 St,Broadway (between 95 & 96 St) to downtown platform
+EL146,96 St,Broadway (between 95 & 96 St) to uptown platform
+EL148,Inwood-207 St,207 St & Broadway (NW corner) to mezzanine for Downtown and Brooklyn-bound service
+EL149,Inwood-207 St,Mezzanine to platform for Downtown and Brooklyn-bound service
+EL14X,Cortlandt St,Greenwich St to Oculus Balcony with access to uptown 1 and downtown R/W service
+EL159,E 180 St,Morris Park Ave & E 180 St to Bronx-bound platform
+EL160,E 180 St,Morris Park Ave & E 180 St to Manhattan-bound platform
+EL16X,Cortlandt St,"Oculus main level to Fulton Center level, balcony, and mezzanine for downtown R/W service"
+EL178,Dyckman St,Nagle Ave & Dyckman St to downtown platform
+EL179,Dyckman St,Nagle Ave & Dyckman St to uptown platform
+EL17X,Cortlandt St,"Oculus main level to Fulton Center level, balcony, and mezzanine for downtown R/W service"
+EL180,135 St,135 St & Lenox Ave (NE corner) to uptown and the Bronx-bound platform
+EL181,135 St,135 St & Lenox Ave (SW corner) to downtown platform
+EL182,Gun Hill Rd,Gun Hill Rd to Wakefield 241 St-bound platform
+EL183,Gun Hill Rd,Gun Hill Rd to Manhattan-bound platform
+EL184,231 St,231 St & Broadway (SW corner) to Manhattan-bound platform
+EL185,231 St,231 St & Broadway (SE corner) to Van Cortlandt Park-bound platform
+EL186,Fordham Rd,Jerome Ave & Fordham Rd (SE corner) to mezzanine for service in both directions
+EL187,Fordham Rd,mezzanine to Woodlawn-bound platform
+EL188,Fordham Rd,mezzanine to Manhattan-bound platform
+EL189,Kingsbridge Rd,Kingsbridge Rd & Grand Concourse (SE corner) to mezzanine for service in both directions
+EL18X,Cortlandt St,Church St to mezzanine for downtown R/W service
+EL190,Kingsbridge Rd,mezzanine to platform for Bedford Pk Blvd and Norwood 205 St-bound service
+EL191,Kingsbridge Rd,mezzanine to Manhattan-bound platform
+EL192,233 St,233 St & White Plans Rd (NW corner) to mezzanine for service in both directions
+EL193,233 St,mezzanine to Wakefield 241 St-bound platform
+EL194,233 St,mezzanine to Manhattan-bound platform
+EL195,Hunts Point Av,Hunts Pt Av side of traffic island to mezzanine for service in both directions
+EL196,Hunts Point Av,Mezzanine to Pelham Bay Parkway-bound platform
+EL197,Hunts Point Av,Mezzanine to Manhattan-bound platform
+EL198,Gun Hill Rd,Gun Hill Road (between Sexton Pl and Dewitt Pl) to Manhattan-bound platform
+EL199,Gun Hill Rd,Gun Hill Road (between Sexton Pl and Dewitt Pl) to Eastchester Dyre Av-bound platform
+EL200X,34 St-Herald Sq,6th Ave & 32 St (NW corner) to mezzanine for PATH service and access to subway service via stairs or non-ADA ramp
+EL201,51 St,Uptown 6 platform to underpass downtown 6
+EL202,51 St,Downtown 6 platform to underpass for access to uptown 6 and E/F service in both directions
+EL203X,Lexington Av/53 St,52 St & Lexington Ave (NE corner) to mezzanine for E/F/6 service in both directions
+EL204,Grand Central-42 St,42 St (between Park Ave & Lexington Ave) to mezzanine for 4/5/6/7 service in both directions
+EL205,Grand Central-42 St,mezzanine to downtown 4/5/6 platform
+EL206,Grand Central-42 St,Mezzanine To Uptown 4/5/6 Platform
+EL207X,50 St,49 St and 8th Ave (NW corner) to downtown C and access to downtown E
+EL208X,50 St,downtown C platform to downtown E platform
+EL209,34 St-Herald Sq,mezzanine to downtown B/D/F/M platform
+EL210,34 St-Herald Sq,mezzanine to uptown B/D/F/M platform
+EL211,34 St-Herald Sq,mezzanine to downtown N/Q/R/W platform
+EL212,34 St-Herald Sq,mezzanine to uptown N/Q/R/W platform
+EL213,34 St-Herald Sq,6th Ave & 34 St entrance (SW corner) to mezzanine for service in both directions on all lines
+EL214,34 St-Penn Station,concourse level of Penn Station to platform for uptown 1 service
+EL215,34 St-Penn Station,concourse level of Penn Station to platform for 2/3 service in both directions
+EL216,34 St-Penn Station,concourse level of Penn Station to platform for downtown 1 service
+EL217,14 St-Union Sq,
+EL218,14 St-Union Sq,mezzanine to L platform for service in both directions
+EL219,14 St-Union Sq,mezzanine to uptown N/Q/R/W platform
+EL220,14 St-Union Sq,mezzanine to downtown N/Q/R/W platform
+EL221,8 Av,8th Ave & 14 St (NW corner) to mezzanine for A/C/E/L service in both directions
+EL222,14 St,mezzanine to downtown A/C/E platform
+EL223,14 St,mezzanine to uptown A/C/E platform
+EL224,8 Av,mezzanine to L platform for service in both directions
+EL225,34 St-Penn Station,34 St & 8th Ave (SE corner) to uptown C/E platform and access to rest of complex
+EL226,34 St-Penn Station,uptown C/E platform to lower mezzanine for access to Penn Station concourse and rest of complex
+EL227,34 St-Penn Station,Penn Station concourse to A platform for service in both directions
+EL228,34 St-Penn Station,Penn Station concourse to downtown C/E platform
+EL229,Times Sq-42 St,
+EL22X,Cortlandt St,Church St to South Concourse balcony and mezzanine for downtown R/W service
+EL230,Times Sq-42 St,mezzanine to uptown N/Q/R/W platform
+EL231X,Times Sq-42 St,7th Ave & 42 St (SE corner) to mezzanine for service in both directions on all lines
+EL232,Times Sq-42 St,
+EL233,Times Sq-42 St,
+EL234,47-50 Sts-Rockefeller Ctr,49 St & 6th Ave (NW corner) to mezzanine for service in both directions
+EL235,47-50 Sts-Rockefeller Ctr,mezzanine to uptown platform
+EL236,47-50 Sts-Rockefeller Ctr,Mezzanine to downtown platform
+EL237,66 St-Lincoln Center,East side of Broadway (between 65 St & 66 St) to uptown platform
+EL238,66 St-Lincoln Center,West side of Broadway (between 65 St & 66 St) to downtown platform
+EL239,72 St,Broadway (between 72 St & 73 St) to uptown platform
+EL23X,World Trade Center,"Church St to E line with access to downtown R/W, balcony & Oculus main level"
+EL240,72 St,Broadway (between 72 St & 73 St) to downtown platform
+EL244,Grand Central-42 St,mezzanine to 7 platform for service in both directions
+EL245,Lexington Av/53 St,mezzanine to E/F platform for service in both directions
+EL247,96 St,mezzanine to downtown platform
+EL248,96 St,95 St & 2nd Ave entrance (SW corner) to mezzanine for downtown service
+EL249,86 St,mezzanine to platform for service in both directions
+EL250,86 St,86 St & 2nd Ave (SW corner) to mezzanine for service in both directions
+EL259,72 St,mezzanine to platform for service in both directions
+EL262,72 St,2nd Ave & 72 St (SE corner) to mezzanine for service in both directions
+EL264,72 St,2nd Ave & 72 St (SE corner) to mezzanine for service in both directions
+EL265,72 St,2nd Ave & 72 St (SE corner) to mezzanine for service in both directions
+EL266,72 St,2nd Ave & 72 St (SE corner) to mezzanine for service in both directions
+EL267,72 St,2nd Ave & 72 St (SE corner) to mezzanine for service in both directions
+EL268X,49 St,49 St & 7th Ave (NE corner) to uptown platform
+EL273,86 St,86 St & Lexington Ave (NE corner) to uptown 6 platform
+EL276X,59 St-Columbus Circle,8th Ave & 58 St (NW corner) to mezzanine for downtown 1 service and A/B/C/D service in both directions
+EL277,59 St-Columbus Circle,mezzanine to downtown A/B/C/D & 1 platforms
+EL278,59 St-Columbus Circle,mezzanine to uptown A/B/C/D platform
+EL279,59 St-Columbus Circle,uptown 1 platform to uptown A/B/C/D platform
+EL279X,28 St,28 St & Park Ave (SW corner) to downtown platform
+EL280,59 St-Columbus Circle,Central Park West & 60 St (NW corner) to uptown 1 platform and access to rest of complex via uptown A/B/C/D platform
+EL281,57 St-7 Av,57 St & 7th Ave (SW corner) to mezzanine for service in both directions
+EL282,57 St-7 Av,Mezzanine to platform for southbound NQRW service
+EL283,57 St-7 Av,Mezzanine to platform for northbound NQRW service
+EL284,68 St-Hunter College,Mezzanine to downtown platform
+EL285,68 St-Hunter College,Mezzanine to uptown and Bronx-bound platform
+EL286,68 St-Hunter College,Street (NE corner of 68 St & Lexington Av) to mezzanine
+EL287X,42 St-Bryant Pk,42 St & 6th Ave (NW corner) to mezzanine of B/D/F/M and passageway to 7 Line
+EL288X,42St/Port Authority-Bus Terminal,Port Authority Bus Terminal (8th Ave between 41st St & 42nd St) to mezzanine for A/C/E service in both directions via ramps
+EL289X,42St/Port Authority-Bus Terminal,Port Authority Bus Terminal (8th Ave between 41st St & 42nd St) to mezzanine for A/C/E service in both directions via ramps
+EL290X,42St/Port Authority-Bus Terminal,intermediate landing to mezzanine for A/C/E service in both directions
+EL291X,42St/Port Authority-Bus Terminal,8th Ave & 44 St entrance (SW corner) to intermediate landing for A/C/E service in both directions
+EL292,1 Av,E 14 St and Avenue A (NW corner) to 8 Av-bound platform
+EL293,1 Av,E 14 St and Avenue A (SW corner) to Canarsie-bound platform
+EL294X,42 St-Bryant Pk,42 St & 6th Ave (SW corner) to mezzanine of B/D/F/M and passageway to 7 Line
+EL295X,42 St-Bryant Pk,39 St & 6th Ave (NW corner) to mezzanine of B/D/F/M and passageway to 7 Line
+EL296,Grand Central-42 St,42 St & Lexington Av to mezzanine for 4/5/6/7 service in both directions
+EL298,23 St,Park Ave & 23 St (NE corner) to uptown platform
+EL299,23 St,Park Ave & 23 St (NW corner) to downtown platform
+EL301,Atlantic Av-Barclays Ctr,4th Ave and Pacific St (NE corner) to mezzanine for D/N/R service in both directions and access to rest of complex via Brooklyn-bound 2/3 platform
+EL302,Atlantic Av-Barclays Ctr,mezzanine (4th Ave & Pacific St) to Coney Island and Bay Ridge-bound D/N/R platform
+EL303,Atlantic Av-Barclays Ctr,mezzanine (4th Ave & Pacific St) to Manhattan-bound D/N/R platform
+EL304,Atlantic Av-Barclays Ctr,Brooklyn-bound 2/3 platform to mezzanine for access to rest of complex
+EL305,Atlantic Av-Barclays Ctr,mezzanine to 4/5 platform for service in both directions
+EL306,Atlantic Av-Barclays Ctr,Manhattan-bound 2/3 platform to mezzanine for access to rest of complex
+EL307,Atlantic Av-Barclays Ctr,mezzanine to B/Q platform for service in both directions
+EL308,Court St,mezzanine (Clinton St & Montague St) to intermediate mezzanine for R service in both directions
+EL309,Court St,mezzanine (Clinton St & Montague St) to intermediate mezzanine for R service in both directions
+EL310,Clark St,street-level arcade at Clark St & Henry St to lower mezzanine for service in both directions
+EL311,Clark St,street-level arcade at Clark St & Henry St to lower mezzanine for service in both directions
+EL312,Clark St,street-level arcade at Clark St & Henry St to lower mezzanine for service in both directions
+EL314,Brooklyn Bridge-City Hall,plaza on east side of City Hall (opposite Brooklyn Bridge walkway) to mezzanine for service on all lines in both directions
+EL315,Brooklyn Bridge-City Hall,mezzanine to platform for downtown 4/5 service and 6 terminal
+EL316,Brooklyn Bridge-City Hall,mezzanine to uptown 4/5/6 platform
+EL317,Borough Hall,Court St & Montague St (on plaza) to mezzanine for access to 2/3 service in both directions and Manhattan-bound 4/5 service
+EL318,Borough Hall,mezzanine to platforms for 2/3 service in both directions and access to 4/5 service via Manhattan-bound 2/3 platform
+EL319,Flatbush Av-Brooklyn College,Nostrand Ave & Flatbush Ave (SE corner) to platform for service in both directions
+EL320,Church Av,Nostrand Ave & Church Ave (SE corner) to Manhattan-bound platform
+EL321,Church Av,Nostrand Ave & Church Ave (SW corner) to Flatbush Av Brooklyn College-bound platform
+EL322,Crown Hts-Utica Av,Utica Ave & Eastern Pkwy to mezzanine for service in both directions
+EL323,Crown Hts-Utica Av,mezzanine (eastern entrance near Utica Ave) to platforms for service in both directions
+EL324,Canal St,Canal St & Lafayette St (NW corner) to uptown 6 platform
+EL325,Canal St,Canal St & Lafayette St (NE corner) to downtown 6 platform
+EL326,World Trade Center,Park Pl & Church St (SE corner to E Line access to downtown R/W
+EL327X,Jay St-MetroTech,Bridge St & Willoughby St (SE corner) to mezzanine for R service in both directions
+EL328,B'way-Lafayette St,Houston St & Lafayette St (NW corner) to downtown 6 mezzanine and access to rest of complex
+EL329,B'way-Lafayette St,downtown 6 mezzanine to uptown B/D/F/M platform
+EL330,B'way-Lafayette St,downtown 6 mezzanine to downtown B/D/F/M platform
+EL331,Bleecker St,
+EL332,Bleecker St,
+EL333,W 4 St-Wash Sq,W 3rd St & 6th Ave (NE corner) to mezzanine for A/C/E service and access to B/D/F/M service
+EL334,W 4 St-Wash Sq,downtown A/C/E platform to transfer mezzanine and downtown B/D/F/M platform
+EL335,W 4 St-Wash Sq,uptown A/C/E platform to transfer mezzanine and uptown B/D/F/M platform
+EL336,Chambers St,West Broadway & Chambers St (NW corner) to mezzanine for service in both directions
+EL337,Chambers St,mezzanine to uptown platform
+EL338,Chambers St,mezzanine to downtown platform
+EL339,Franklin Av,"Fulton St & Franklin Ave (SW corner) to Euclid-bound C platform, S platform, and footbridge for access to Manhattan-bound C service"
+EL340,Franklin Av,footbridge to Manhattan-bound C platform
+EL341,Euclid Av,Euclid Ave & Pitkin Ave (NE corner) to mezzanine for service in both directions
+EL342,Euclid Av,mezzanine to Manhattan-bound platform
+EL343,Euclid Av,mezzanine to platform for Queens-bound A service and C terminal
+EL344,Utica Av,Utica Ave & Fulton St (NW corner) to mezzanine for service in both directions
+EL345,Utica Av,mezzanine to Manhattan-bound platform
+EL346,Utica Av,mezzanine to platform for Euclid-bound C and Queens-bound A service
+EL358,Bedford Av,mezzanine to platform for service in both directions
+EL359,Bedford Av,Bedford Av and N 7 St (NE corner) to mezzanine for service in both directions
+EL370,DeKalb Av,Dekalb Ave & Flatbush Ave (SW corner) and mezzanine for service in both directions
+EL371,DeKalb Av,mezzanine to Manhattan-bound platform
+EL372,DeKalb Av,"mezzanine to Brighton Beach, Coney Island, and Bay Ridge-bound platform"
+EL373,Church Av,west side of McDonald Ave north of Church Ave to mezzanine for service in both directions
+EL374,Church Av,mezzanine to platform for Manhattan-bound F and Queens-bound G service
+EL375,Church Av,mezzanine to platform for Coney Island-bound F service and G terminal
+EL376,Bay Pkwy,Bay Pkwy & 86 St (NW corner) to mezzanine for service in both directions
+EL377,Bay Pkwy,mezzanine to Manhattan-bound platform
+EL378,Bay Pkwy,mezzanine to Coney Island-bound platform
+EL380,Bay Ridge-95 St,Street (NW corner of 95 St & 4 Av) to mezzanine for Manhattan-bound R service
+EL381,Bay Ridge-95 St,Mezzanine to platform for Manhattan-bound R service
+EL382,Prospect Park,Lincoln Rd & Ocean Ave (NE corner) to platform for Manhattan-bound B/Q service and Franklin Shuttle
+EL383,Prospect Park,Lincoln Rd & Ocean Ave (NE corner) to Brighton Beach and Coney Island-bound B/Q platform
+EL387,59 St,4th Ave and 59 St (NW corner) to mezzanine for service in both directions
+EL388,59 St,mezzanine to Manhattan-bound platform
+EL389,59 St,mezzanine to platform for Coney Island-bound N and Bay Ridge-bound R service
+EL391,Marcy Av,Marcy Ave & Broadway (NW corner) to Manhattan-bound platform
+EL392,Marcy Av,Marcy Ave & Broadway (SW corner) to Jamaica Center bound-platform
+EL393,Flushing Av,Flushing Ave & Broadway (SE corner) to mezzanine for service in both directions
+EL394,Flushing Av,mezzanine to Jamaica Center and Middle Village-bound platform
+EL395,Flushing Av,mezzanine to Manhattan bound-platform
+EL396,Myrtle-Wyckoff Avs,Gates Ave & Wyckoff Ave (SE corner) to mezzanines for L and M service in both directions
+EL397,Myrtle-Wyckoff Avs,mezzanine to L platform for service in both directions
+EL398,Myrtle-Wyckoff Avs,mezzanine to M platform for service in both directions
+EL401,Lexington Av/63 St,63 St & Lexington Av (NW corner) to mezzanine for service in both directions
+EL402,Lexington Av/63 St,63 St & Lexington Av mezzanine to platforms for service in both directions
+EL403,Roosevelt Island,West Rd to Manhattan-bound platform
+EL404,Roosevelt Island,West Rd to Jamaica-bound platform
+EL405,21 St-Queensbridge,21 St & 41 Ave (NE corner) to mezzanine for service in both directions
+EL406,21 St-Queensbridge,mezzanine to Manhattan-bound platform
+EL407,21 St-Queensbridge,mezzanine to Jamaica-bound platform
+EL408,Jamaica Van Wyck,mezzanine to platform for service in both directions
+EL409,Jamaica Van Wyck,89 Ave & Van Wyck Expwy (SW corner) to mezzanine for service in both directions
+EL411,Sutphin Blvd-Archer Av-JFK Airport,mezzanine to platforms for E/J/Z service in both directions
+EL412,Jamaica Center-Parsons/Archer,Archer Ave & Parsons Blvd (SW corner) to mezzanine for service in both directions on both lines
+EL413,Jamaica Center-Parsons/Archer,mezzanine to platforms for E/J/Z service in both directions
+EL414,Flushing-Main St,East of Main St & Roosevelt Ave to Manhattan-bound platform
+EL420,74 St-Broadway,
+EL421,Jackson Hts-Roosevelt Av,transfer mezzanine to Manhattan-bound E/F/M/R platform and mezzanine for access to Queens-bound E/F/M/R service
+EL422,Jackson Hts-Roosevelt Av,mezzanine to Forest Hills and Jamaica-bound E/F/M/R platform
+EL423,74 St-Broadway,mezzanine to Manhattan-bound 7 platform
+EL424,Briarwood,Queens Blvd & Main St (NE corner) to mezzanine passageway for service in both directions
+EL425,Junction Blvd,Roosevelt Av & Junction Blvd (NE corner) to mezz and overpass for 7 in both directions
+EL426,Junction Blvd,overpass to Manhattan-bound platform
+EL427,Junction Blvd,overpass to Flushing Main St-bound platform
+EL428,Queens Plaza,Queens Plaza & Jackson Ave to mezzanine for service in both directions
+EL429,Queens Plaza,mezzanine to Manhattan-bound platform
+EL430,Queens Plaza,mezzanine to Forest Hills and Jamaica-bound platform
+EL431,Jamaica-179 St,179 Pl & Hillside Ave (SE corner) to mezzanine for Manhattan-bound service
+EL432,Jamaica-179 St,mezzanine to Manhattan-bound platform
+EL433,Jamaica-179 St,mezzanine to terminal platform
+EL434,Kew Gardens-Union Tpke,Kew Gardens Rd & Union Tpke (SW corner) to mezzanine for service in both directions
+EL435,Kew Gardens-Union Tpke,mezzanine to Jamaica-bound platform
+EL436,Kew Gardens-Union Tpke,mezzanine to Manhattan-bound platform
+EL437,Forest Hills-71 Av,South side of Queens Blvd (between 70 Rd & 71 Ave) to mezzanine for service in both directions
+EL438,Forest Hills-71 Av,mezzanine to platform for Jamaica-bound E/F service and M/R terminal
+EL439,Forest Hills-71 Av,mezzanine to Manhattan-bound platform
+EL440,Lexington Av/63 St,63 St & 3 Av mezzanine to platforms for service in both directions
+EL441,Lexington Av/63 St,63 St & 3 Av mezzanine to platforms for service in both directions
+EL442,Lexington Av/63 St,63 St & 3 Av mezzanine to platforms for service in both directions
+EL443,Lexington Av/63 St,63 St & 3 Av mezzanine to platforms for service in both directions
+EL444,Lexington Av/63 St,3rd Ave & 63 St (NW corner) to mezzanine for service in both directions
+EL445X,Court Sq,Flushing-bound 7 platform to mezzanine to EFG transfer
+EL446,Court Sq,Jackson Ave & 23 St (NE corner) to mezzanine for 7 service in both directions and access to G mezzanine
+EL447,Court Sq,mezzanine to Manhattan-bound 7 platform
+EL448X,Sutphin Blvd-Archer Av-JFK Airport,Sutphin Blvd & Archer Ave (SW intersection) to mezzanine for service in both directions
+EL449X,Sutphin Blvd-Archer Av-JFK Airport,Sutphin Blvd & Archer Ave (SW intersection) to mezzanine for service in both directions
+EL450X,Sutphin Blvd-Archer Av-JFK Airport,Sutphin Blvd & Archer Ave (SW intersection) to mezzanine for service in both directions
+EL462,Ozone Park-Lefferts Blvd,Lefferts Blvd & Liberty Ave to mezzanine for service in both directions
+EL463,Ozone Park-Lefferts Blvd,mezzanine to platform for service in both directions
+EL464,Astoria Blvd,Hoyt Ave North and 31 St (NW corner) to mezzanine for service in both directions
+EL465,Astoria Blvd,Hoyt Ave South and 31 St (SE corner) to mezzanine for service in both directions
+EL466,Astoria Blvd,mezzanine to Astoria Ditmars Blvd-bound platform
+EL467,Astoria Blvd,mezzanine to Manhattan-bound platform
+EL469,Court Sq,Mezzanine to Brooklyn-bound platform/Court Sq-bound platform to mezzanine
+EL478,Queensboro Plaza,Street to mezzanine
+EL479,Queensboro Plaza,Mezzanine to lower platform and upper platform
+EL480,Beach 67 St,"Street to transfer mezzanine for Far Rockaway-bound service, mezzanine to platform for Manhattan-bound service"
+EL481,Beach 67 St,Mezzanine to platform for Far Rockaway-bound service
+EL482X,Court Sq-23 St,NE corner of 44 Drive and 23 St to mezzanine for E/F service to Manhattan
+EL483,Woodhaven Blvd,Street (NW corner of Jamaica Ave and Woodhaven Blvd Service Rd) to Manhattan-bound platform
+EL484,Woodhaven Blvd,Street (SW corner of Jamaica Ave and Woodhaven Blvd Service Rd) to Jamaica-bound platform
+EL485,Northern Blvd,Street (SE corner of 54 St and Broadway) to Forest Hills-bound platform
+EL486,Northern Blvd,Street (NE corner of 56t St and Broadway) to Manhattan and Brooklyn-bound platform
+EL487,Rockaway Blvd,Street (NW corner of Liberty Av and Cross Bay Blvd) to Manhattan-bound A platform and transfer mezzanine to Lefferts Blvd and Far Rockaway-bound A
+EL488,Rockaway Blvd,"Transfer mezzanine to Lefferts Blvd, Far Rockaway, and Rockaway Park-bound A platform"
+EL489X,Aqueduct-Racetrack,Sidewalk entrance (east of the pedestrian skybridge) to Manhattan-bound platform
+EL490X,Howard Beach-JFK Airport,Colman Square to mezzanine for service in both directions
+EL491X,Howard Beach-JFK Airport,Colman Square to mezzanine for service in both directions
+EL492X,Howard Beach-JFK Airport,mezzanine to platform for Far Rockaway - Mott Av and Rockaway Park - Beach 116 St-bound service
+EL493X,Howard Beach-JFK Airport,mezzanine to platform for Far Rockaway - Mott Av and Rockaway Park - Beach 116 St-bound service
+EL494X,Howard Beach-JFK Airport,mezzanine to Manhattan-bound platform
+EL495X,Howard Beach-JFK Airport,mezzanine to Manhattan-bound platform
+EL497,Far Rockaway-Mott Av,Beach 22nd & Mott Ave to platform for Manhattan-bound service
+EL498,Far Rockaway-Mott Av,Beach 22nd & Mott Ave to platform for Manhattan-bound service
+EL500,Bedford Pk Blvd,Bedford Park Blvd and Grand Concourse (NW corner) to mezzanine for Manhattan-bound service
+EL501,Bedford Pk Blvd,mezzanine to Norwood 205 St-bound platform
+EL502,Bedford Pk Blvd,mezzanine to Manhattan-bound platform
+EL506,170 St,170th St & Jerome Av (SE corner) to mezzanine for service in both directions
+EL507,170 St,Mezzanine to platform for northbound 4 service
+EL508,170 St,Mezzanine to platform for southbound 4 service
+EL509,Tremont Av,SW corner of Echo Pl and Grand Concourse providing access to the mezzanine
+EL510,Tremont Av,Mezzanine to Manhattan-bound platform
+EL511,Tremont Av,Mezzanine to Norwood-205 St-bound platform
+EL512,Westchester Sq-East Tremont Av,Street (NW corner of Westchester Av and Lane Av) to mezzanine
+EL513,Westchester Sq-East Tremont Av,Mezzanine to Pelham Bay Park-bound platform
+EL514,Westchester Sq-East Tremont Av,Mezzanine to Manhattan-bound platform
+EL515,E 149 St,SW corner of Southern Blvd and E 149 St for Pelham Bay Park-bound service
+EL516,E 149 St,NE corner of Southern Blvd and E 149 St for Manhattan-bound service
+EL517,181 St,Mezzanine to platform for Inwood-207 St-bound service
+EL518,181 St,Mezzanine to platform for Downtown and Brooklyn-bound service
+EL519,137 St-City College,Street (NE corner of Broadway and W 137 St) to uptown 1 platform
+EL520,137 St-City College,Street (SW corner of Broadway and W 137 St) to downtown 1 platform
+EL521,Parkchester,Center of Hugh J. Grant Circle to mezzanine and Pelham Bay Park-bound platform
+EL522,Parkchester,Center of Hugh J. Grant Circle to mezzanine and Manhattan-bound platform
+EL523,Mosholu Pkwy,Street (SE corner of Jerome Av and E Mosholu Pkwy North) to Transfer Mezzanine & Woodlawn-bound Platform
+EL524,Mosholu Pkwy,Transfer Mezzanine to Manhattan-bound Platform
+EL600,34 St-Hudson Yards,mezzanine to Flushing Main St-bound platform
+EL601,34 St-Hudson Yards,upper mezzanine to lower mezzanine for Flushing Main St-bound service
+EL602,34 St-Hudson Yards,upper mezzanine to lower mezzanine for Flushing Main St-bound service
+EL603,34 St-Hudson Yards,34th St (between 10th Ave & 11th Ave) to upper mezzanine for Flushing Main St-bound service
+EL604,57 St-7 Av,55 St & 7th Ave (NE corner) to mezzanine for service in both directions
+EL606X,Grand Central-42 St,"1 Vanderbilt lobby on the Vanderbilt side directly across from Grand Central. 5 landings: street/lobby level, SUMMIT/subway/grand central terminal level, subway shuttle/GCT food concourse level, private (offices), GCM LIRR"
+EL607X,Grand Central-42 St,One Vanderbilt mezzanine level to platform level for Shuttle service and connection to 4/5/6 and 7 via passageway
+EL608X,Grand Central-42 St,42 St between Vanderbilt and Madison Ave (inside One Vanderbilt building) to mezzanine level for service on all lines
+EL609,6 Av,Lower mezzanine to L platform
+EL610,6 Av,Lower mezzanine to L platform
+EL611,6 Av,Street (NE corner of 14 St and 6 Av) to F/M uptown mezzanine and L mezzanine
+EL612,6 Av,Street (NW corner of 14 St and 6 Av) to F/M downtown mezzanine and L mezzanine
+EL613,14 St,F/M downtown mezzanine to F/M downtown platform
+EL614,14 St,F/M uptown mezzanine to F/M uptown platform
+EL615,14 St,SW corner of 14 St & 7 Av to 1/2/3 mezzanine
+EL616,14 St,Mezzanine to uptown 1/2/3 platform
+EL617,14 St,Mezzanine to downtown and Brooklyn 1/2/3 platform
+EL618,34 St-Penn Station,street to concourse level of Penn Station for direct access to 1/2/3 service in both directions
+EL619,Times Sq-42 St,43 St & Broadway (NW corner) to mezzanine for service in both directions for all lines
+EL620,57 St,Street (SW corner of 56 St and 6 Av) to mezzanine
+EL621,57 St,"Mezzanine to M (F nights, weekends) platform"
+EL622,59 St-Columbus Circle,Mezzanine to downtown A/B/C/D & 1 platforms
+EL700X,Atlantic Av-Barclays Ctr,Plaza entrance in front of Barclays Center to accessible passageway for access to Manhattan-bound 2/3 platform and rest of complex
+EL701,Coney Island-Stillwell Av,N platform to overpass for access to D platform
+EL702,Coney Island-Stillwell Av,D platform to overpass for access to mezzanine via N platform
+EL706,Jay St-Metro Tech,Jay St & Willoughby St (NW corner) to mezzanine for A/C/F/R service in both directions
+EL707,Jay St-Metro Tech,mezzanine to Manhattan-bound A/C/F platform
+EL708,Jay St-Metro Tech,mezzanine to platform for Coney Island-bound F and Queens-bound A/C service
+EL709,Jay St-MetroTech,
+EL710,Bowling Green,plaza south of Bowling Green Park to uptown platform and lower mezzanine for Brooklyn-bound service
+EL711,Bowling Green,lower mezzanine to Brooklyn-bound platform
+EL712,Cortlandt St,mezzanine at Oculus main level to uptown 1 platform
+EL713,Cortlandt St,mezzanine at Oculus main level to downtown 1 platform
+EL716,Fulton St,Transit Center concourse to uptown 4/5 platform and access to Brooklyn-bound J/Z platform and rest of complex
+EL717X,Fulton St,Transit Center (near Broadway & John St) to uptown 4/5 platform and concourse for access to rest of complex
+EL718X,Fulton St,Transit Center (near Broadway & John St) to uptown 4/5 platform and access to rest of complex
+EL719,Fulton St,mezzanine (Nassau St) and Broad St-bound J/Z to A/C platform for service in both directions and access to rest of complex
+EL720,Fulton St,concourse (Brooklyn-bound J/Z) to A/C platform for service in both directions and access to rest of complex
+EL721,Fulton St,2/3 mezzanine to A/C platform for service in both directions and access to rest of complex
+EL722,Fulton St,Nassau St & Fulton St (NE corner) to mezzanine for Broad St-bound J/Z service and access to A/C platform and rest of complex
+EL723,Fulton St,William St & Fulton St (SW corner) to mezzanine for 2/3 and A/C service in both directions and access to rest of complex
+EL726X,Cortlandt St,Fulton Center level to downtown R/W platform and access to rest of complex
+EL727X,Cortlandt St,Fulton center level to uptown R/W platform and access to rest of complex
+EL728X,Fulton St,"Dey St & Broadway (SW corner) to downtown 4/5 platform, access to rest of Fulton St complex, and connection to Oculus complex"
+EL729X,Fulton St,Transit Center concourse to downntown 4/5 platform and access to rest of complex
+EL730,South Ferry,plaza in front of Staten Island Ferry Terminal (east side) to mezzanine for uptown service
+EL731,South Ferry,mezzanine to platform for uptown service
+EL732,Fulton St,2/3 platform for service in both directions to mezzanine for access to A/C platform and rest of complex
+EL733X,Fulton St,Transit Center (near Broadway & John St) to upper retail floors
+EL736,Cortlandt St,Greenwich Street (near southwest corner of Greenwich Street and Vesey Street) to downtown 1 platform and access to uptown 1 service
+EL738,New Utrecht Av,62 St & New Utrecht Av (SE corner) to Manhattan-bound N platform
+EL739,New Utrecht Av,62 St & New Utrecht Av (SE corner) to Coney Island-bound N platform and D mezzanine for service in both directions
+EL740,New Utrecht Av,mezzanine to Manhattan-bound D platform
+EL741,New Utrecht Av,mezzanine to Coney Island-bound D platform
+EL742,Chambers St,mezzanine to Jamaica Center-bound J/Z platform
+EL743,Chambers St,mezzanine to Broad St-bound J/Z platform
+EL744X,Hoyt St,Next to Macy's entrance for New Lots Av/Flatbush Av-bound service
+EL745,86 St,4th Ave and 86 St (SE corner) to mezzanine for service in both directions
+EL746,86 St,mezzanine to platform for service in both directions
+EL747X,Hoyt-Schermerhorn,Hoyt St & Schermerhorn St (NE corner) to mezzanine for service in both directions
+EL752,8th Ave,Street inside station house at 62nd St and 8th Ave to Coney Island-bound platform
+EL753,8th Ave,Street inside station house at 62nd St and 8th Ave to Manhattan-bound platform
+EL755,Eastern Pkwy-Brooklyn Museum,South side of Eastern Pkwy west of Washington Ave to mezzanine for service in both directions
+EL756,Eastern Pkwy-Brooklyn Museum,Mezzanine to Manhattan-bound platform
+EL757,Eastern Pkwy-Brooklyn Museum,Mezzanine to platform for Flatbush Av-bound 2 and New Lots Av-bound 3 service
+EL760,Kings Hwy,South side of Kings Hwy (west of 16 St) to Manhattan-bound platform
+EL761,Kings Hwy,South side of Kings Hwy (west of 16 St) to Brighton Beach and Coney Island-bound platform
+EL763,Greenpoint Av,East side of Manhattan Ave (between Greenpoint Ave and Kent St) to mezzanine for service in both directions
+EL764,Greenpoint Av,Mezzanine to Court Sq-bound platform
+EL765,Greenpoint Av,Mezzanine to Church Av-bound platform
+EL771,Livonia Av,Street inside station house to passageway to Canarsie-bound platform
+EL772,Livonia Av,Passageway to Manhattan-bound platform
+EL773,Borough Hall,Joralemon Street in front of Borough Hall to 4/5 mezzanine level
+EL774,Borough Hall,Mezzanine to Manhattan-bound 4/5 platform
+EL775,Borough Hall,Mezzanine to Flatbush Av-Brooklyn College-bound 5 and Utica Av-bound 4 platform
+EL776,Lorimer St,NW corner of Lorimer St and Metropolitan Ave providing access to the mezzanine control area
+EL777,Lorimer St,Mezzanine to Manhattan-bound platform
+EL778,Lorimer St,Mezzanine to Canarsie-bound platform
+EL779,Metropolitan Av,SE corner of Metropolitan Avenue and Union Avenue to the mezzanine control area
+EL780,Metropolitan Av,Mezzanine to Queens-bound platform
+EL781,Metropolitan Av,Mezzanine to Church Av-bound platform
+EL782,7 Av,Street (NW corner of 7 Ave and 9 Street) to mezzanine
+EL783,7 Av,Mezzanine to Manhattan and Queens-bound platform
+EL784,7 Av,Mezzanine to Church Av-bound platform
+EL785,Grand St,Street (NE corner of Bushwick Avenue and Grand Street) to 8 Ave-bound platform
+EL786,Grand St,Street (NW corner of Bushwick Ave and Grand St) to Canarsie-Rockaway Pkwy-bound platform
+EL791,Church Av,Street (18 St between Church Av & Caton Av) to Manhattan-bound platform
+EL791X,Queensboro Plaza,Queens Plaza North between Crescent St and 27 St to mezzanine for service in both directions
+EL792,Church Av,Street (18 St between Church Av & Caton Av) to Brighton Beach and Coney Island-bound platform
+EL793,Sheepshead Bay,Street to manhattan-bound platform
+EL794,Sheepshead Bay,Street (south side of Sheepshead Bay Rd @ 15 St) to Brighton Beach & Stillwell Av-bound platform
+EL795,Kings Hwy,Street (SE corner of Kings Highway and McDonald Av) to mezzanine
+EL796,Kings Hwy,Mezzanine to Manhattan-bound platform
+EL797,Kings Hwy,Mezzanine to Coney Island-bound platform
+ES101,125 St,mezzanine to 125 St & Broadway (SW corner)
+ES102,125 St,125 St & Broadway (SW corner) to mezzanine
+ES103,125 St,125 St & Broadway (SE corner) to mezzanine
+ES104,Gun Hill Rd,mezzanine to Gun Hill Rd & White Plains Rd exit
+ES105,Gun Hill Rd,Gun Hill Rd & White Plains Rd entrance to mezzanine
+ES106,West Farms Sq-E Tremont Av,East 178 St & Boston Post Rd (SW corner) to mezzanine
+ES108,Intervale Av,Westchester Ave & Intervale Ave (NE corner) to mezzanine
+ES111,Parkchester,Westchester Ave entrance to Manhattan-bound platform
+ES112,Norwood-205 St,platform to mezzanine for Bainbridge Ave & 206 St exit
+ES113,161 St-Yankee Stadium,B/D lower mezzanine to upper mezzanine for 4 service
+ES114,161 St-Yankee Stadium,4 upper mezzanine to lower mezzanine for B/D service
+ES115,145 St,uptown B/D platform to mezzanine for 147 St & St Nicholas Av exit
+ES116,145 St,uptown B/D platform to mezzanine for 145 St & St Nicholas Av exit
+ES117,181 St,upper mezzanine (181 St & Fort Washington Ave) to lower mezzanine
+ES118,181 St,lower mezzanine to upper mezzanine for 181 St & Fort Washington Ave exit
+ES119,181 St,lower mezzanine to upper mezzanine for 181 St & Fort Washington Ave exit
+ES120,Pelham Bay Park,Amendola Plaza entrance to mezzanine
+ES121,Pelham Bay Park,mezzanine to platform for Manhattan-bound service
+ES122,Pelham Pkwy,Pelham Parkway South & White Plains Rd (SE corner) to mezzanine
+ES123,Pelham Pkwy,mezzanine to Manhattan-bound platform
+ES200,96 St,platform to mezzanine for 94 St & 2nd Ave exit
+ES202,96 St,mezzanine (96 St & 2nd Ave) to platform for downtown service
+ES203,Grand Central-42 St,eastern mezzanine above 7 platform to 42 St (between Lexington Ave & 3rd Ave)
+ES204,Grand Central-42 St,42 St (between Lexington Ave & 3rd Ave) to eastern mezzanine above 7 platform
+ES205,Grand Central-42 St,central mezzanine above 7 platform to main mezzanine for access to street and 4/5/6/S service
+ES206,Grand Central-42 St,main mezzanine to central mezzanine above 7 platform
+ES207,Grand Central-42 St,Western mezzanine to 7 platform for service in both directions
+ES208,Grand Central-42 St,main mezzanine to western mezzanine above 7 platform
+ES209,Grand Central-42 St,7 platform to western mezzanine for access to street and 4/5/6/S service
+ES210,Grand Central-42 St,western mezzanine above 7 platform to main mezzanine for access to street and 4/5/6/S service
+ES211,59 St,uptown 4/5 platform to uptown 6 platform
+ES212,59 St,downtown 4/5 platform to downtown 6 platform
+ES213,59 St,N/R/W transfer mezzanine to uptown 6 platform
+ES214,59 St,N/R/W transfer mezzanine to downtown 6 platform
+ES215,Lexington Av/59 St,N/R/W platform to downtown 6 platform and access to street
+ES216,Times Sq-42 St,7 platform to upper mezzanine for 41 St & 7 Ave exit and access to rest of complex
+ES217,Times Sq-42 St,upper mezzanine (41 St & 7 Ave) to 7 platform for service in both directions
+ES218,Times Sq-42 St,7 platform to upper mezzanine for 41 St & 7 Ave exit and access to rest of complex
+ES219,14 St-Union Sq,L platform to mezzanine for access to street and 4/5/6 & N/Q/R/W service
+ES220,96 St,platform to mezzanine
+ES221,34 St-Herald Sq,"32 St & 6th Ave (NW corner) to intermediate mezzanine for access to PATH, B/D/F/M, N/Q/R/W service"
+ES222,34 St-Herald Sq,intermediate mezzanine to 32 St & 6th Ave (NW corner)
+ES223,34 St-Herald Sq,PATH mezzanine to intermediate mezzanine for 32 St & 6th Ave exit
+ES224,34 St-Herald Sq,intemediate mezzanine to PATH mezzanine for access to B/D/F/M & N/Q/R/W service
+ES229,34 St-Herald Sq,N/Q/R/W mezzanine to uptown B/D/F/M platform
+ES230,34 St-Herald Sq,uptown B/D/F/M platform to mezzanine for N/Q/R/W service
+ES231,34 St-Herald Sq,N/Q/R/W mezzanine to downtown B/D/F/M platform
+ES232,34 St-Herald Sq,downtown B/D/F/M platform to mezzanine for access to street and N/Q/R/W service
+ES233,34 St-Herald Sq,N/Q/R/W mezzanine to uptown B/D/F/M platform
+ES234,34 St-Herald Sq,uptown B/D/F/M platform to mezzanine for N/Q/R/W service
+ES235,34 St-Herald Sq,N/Q/R/W mezzanine to downtown B/D/F/M platform
+ES236,34 St-Herald Sq,downtown B/D/F/M platform to mezzanine for access to street and N/Q/R/W service
+ES237,7 Av,downtown platform to mezzanine for 53 St & 7th Ave exit
+ES238,7 Av,downtown platform to mezzanine for 53 St & 7th Ave exit
+ES239,5 Av/53 St,downtown platform to mezzanine for 5th Ave & 53 St exit
+ES240,5 Av/53 St,mezzanine (5th Ave & 53 St) to downtown platform
+ES241,5 Av/53 St,downtown platform to mezzanine for Madison Ave & 53 St exit
+ES242,5 Av/53 St,mezzanine (Madison Ave & 53 St) to downtown platform
+ES243,Lexington Av/53 St,E/F platform to mezzanine for 6 service and 53 St & Lexington Ave exit
+ES244,Lexington Av/53 St,E/F platform to mezzanine for 6 train and 53 St & Lexington Av exit
+ES245,Lexington Av/53 St,E/F platform to mezzanine for 53 St & 3rd Av exit
+ES246,Lexington Av/53 St,Mezzanine (53 St & 3 Av) to E/F platform for service in both directions
+ES247,96 St,mezzanine to 94 St & 2nd Ave (SW corner)
+ES248,Lexington Av/59 St,N/R/W platform to mezzanine for 3rd Ave & 60 St exit
+ES249,Lexington Av/59 St,mezzanine (3rd Ave & 60 St) to N/R/W platform for service in both directions
+ES250X,59 St-Columbus Circle,A/B/C/D mezzanine to 8th Ave & 58 St (NW corner)
+ES251X,59 St-Columbus Circle,8th Ave & 58 St (NW corner) to mezzanine for A/B/C/D & downtown 1 service and access to uptown 1
+ES252,51ST-LEX-6,
+ES253X,Lexington Av/53 St,Downtown 6 underpass to mezzanine for E/F service and 52 St & Lexington Av exit
+ES254X,Lexington Av/53 St,E/F platform to mezzanine for 6 service and 53 St & Lexington Av exit
+ES255,Grand Central-42 St,42 St (between Park Ave & Lexington Ave) to main mezzanine for access to 4/5/6/7/S service
+ES256,Grand Central-42 St,main mezzanine to 42 St (between Park Ave & Lexington Ave)
+ES257X,14 St-Union Sq,4/5/6 mezzanine to 14 St & 4th Ave (NE corner)
+ES258X,14 St-Union Sq,14 St & 4th Ave (NE corner) to mezzanine for 4/5/6/L service and access to N/Q/R/W
+ES259,96 St,96 St & 2nd Ave (SW corner) to mezzanine
+ES260,96 St,mezzanine to 96 St & 2nd Ave (SW corner)
+ES261X,Times Sq-42 St,42 St & 7th Ave (SW corner) to mezzanine for 1/2/3 service and access to rest of complex
+ES262X,Times Sq-42 St,1/2/3 mezzanine to 42 St & 7th Ave (SW corner)
+ES263X,50 St,downtown C platform to 50 St & 8th Ave (SW corner)
+ES264X,50 St,downtown E platform to downtown C platform and access to street
+ES265X,Court Sq,45 St & Jackson Ave to mezzanine for E/F & G service and access to 7
+ES266X,Court Sq,E/F/G mezzanine to 45 St & Jackson Ave
+ES267X,Times Sq-42 St,42 St & 7th Ave (SE corner) to mezzanine for N/Q/R/W service and access to rest of complex
+ES268X,Times Sq-42 St,N/Q/R/W mezzanine to 42 St & 7th Ave (SE corner)
+ES269,Lexington Av/53 St,6 mezzanine (53 St & Lexington Av) to E/F platform for both directions
+ES270,96 St,94 St & 2nd Ave (NE corner) to mezzanine
+ES271,96 St,94 St & 2nd Ave (NE corner) to mezzanine
+ES272,96 St,mezzanine to 94 St & 2nd Ave (NE corner)
+ES273,86 St,platform to lower mezzanine
+ES274,86 St,lower mezzanine to platform for service in both directions
+ES275,86 St,platform to lower mezzanine
+ES276,86 St,83 St & 2nd Ave (NE corner) to lower mezzanine
+ES276X,42St/Port Authority-Bus Terminal,Mezzanine for A/C/E service in both directions via ramps to Port Authority Bus Terminal (8th Ave between 41st St & 42nd St)
+ES277,86 St,83 St & 2nd Ave (NE corner) to lower mezzanine
+ES278,86 St,lower mezzanine to 83 St & 2nd Ave (NE corner)
+ES279,86 St,lower mezzanine to upper mezzanine for 86 St & 2nd Ave exit
+ES280,86 St,upper mezzanine (86 St & 2nd Ave) to lower mezzanine
+ES281,86 St,upper mezzanine (86 St & 2nd Ave) to lower mezzanine
+ES282,86 St,86 St & 2nd Ave (NE corner) to upper mezzanine
+ES283,86 St,upper mezzanine to 86 St & 2nd Ave (NE corner)
+ES284,86 St,upper mezzanine to 86 St & 2nd Ave (NE corner)
+ES285,72 St,platform to lower mezzanine
+ES286,72 St,lower mezzanine to platform for service in both directions
+ES287,72 St,platform to lower mezzanine
+ES288,72 St,lower mezzanine to upper mezzanine for 69 St & 2nd Ave exit
+ES289,72 St,lower mezzanine to upper mezzanine for 69 St & 2nd Ave exit
+ES290,72 St,69 St & 2nd Ave (NE corner) to upper mezzanine
+ES291,72 St,upper mezzanine to 70 St & 2nd Ave (SE corner)
+ES294,72 St,lower mezzanine to 72 St & 2nd Ave (NW corner)
+ES295,72 St,lower mezzanine to 72 St & 2nd Ave (NW corner)
+ES296,72 St,72 St & 2nd Ave (NW corner) to lower mezzanine
+ES297,86 St,86 St & 2nd Ave (NE corner) to upper mezzanine
+ES300,B'way-Lafayette St,uptown B/D/F/M platform to uptown 6 platform and access to street
+ES301,Park Place,2/3 platform to mezzanine for Park Pl & Broadway exit
+ES302,Park Place,mezzanine (Park Pl & Broadway) to 2/3 platform for service in both directions
+ES303,Borough Hall,Brooklyn-bound 2/3 platform to mezzanine for Court St & Montague St exit and R service
+ES304,President St-Medgar Evers College,platform to mezzanine for President St & Nostrand Ave exit
+ES305,Court St,R lower mezzanine to mezzanine for Court St & Montague St exit and 2/3/4/5 service
+ES306,Court St,2/3 mezzanine (Court St & Montague St) to lower mezzanine for R service in both directions
+ES307,JAYST-METROTECH-BWY-R,
+ES308,DeKalb Av,Brooklyn-bound platform to mezzanine for Flatbush Ave & Lafayette St exit
+ES309,DeKalb Av,Manhattan-bound platform to mezzanine for Flatbush Ave & Lafayette St exit
+ES310,Atlantic Av-Barclays Ctr,B/Q lower mezzanine to upper mezzanine for LIRR and Hanson Pl & Flatbush Ave exit
+ES311,Whitehall St-South Ferry,1/R/W upper mezzanine (Water St & Whitehall St) to lower mezzanine for R/W service
+ES312,Whitehall St-South Ferry,lower mezzanine to upper mezzanine for Stone St & Whitehall St exit
+ES313,Smith-9 Sts,intermediate mezzanine to 9th St & Smith St (NE corner)
+ES314,Smith-9 Sts,9th St & Smith St (NE corner) to intermediate mezzanine
+ES315,Smith-9 Sts,upper mezzanine to intermediate mezzanine
+ES316,Smith-9 Sts,intermediate mezzanine to upper mezzanine
+ES317,Jay St-Metro Tech,A/C/F/R mezzanine to Jay St & Willoughby St (NW corner)
+ES318,Jay St-Metro Tech,Jay St & Willoughby St (NW corner) to mezzanine for A/C/F/R service
+ES319,JAYST-METROTECH-8AV-A/C/F,
+ES320,JAYST-METROTECH-8AV-A/C/F,
+ES321,High St,lower mezzanine to upper mezzanine for Cadman Plaza West & Middagh St exit
+ES322,High St,upper mezzanine (Cadman Plaza West & Middagh St) to lower mezzanine
+ES323,High St,lower mezzanine to upper mezzanine for Red Cross Pl & Adams St exit
+ES324,High St,upper mezzanine (Red Cross Pl & Adams St) to lower mezzanine
+ES325,W 4 St-Wash Sq,uptown B/D/F/M platform to uptown A/C/E platform and access to street
+ES326,W 4 St-Wash Sq,downtown B/D/F/M platform to downtown A/C/E platform and access to street
+ES327,Delancey St-Essex St,mezzanine to Delancey St & Essex St (NE corner)
+ES328,Delancey St-Essex St,uptown F platform to Delancey St & Essex St (SE corner)
+ES329,East Broadway,F platform to mezzanine for East Broadway & Rutgers St exit
+ES330,Broadway Junction,A/C mezzanine (Van Sinderen Ave) to upper mezzanine for J/Z and L service
+ES331,Broadway Junction,J/Z/L upper mezzanine to Van Sinderen Ave mezzanine for access to street and A/C service
+ES332,Myrtle-Wyckoff Avs,L lower mezzanine to upper mezzanine for M service
+ES333,Myrtle-Wyckoff Avs,M upper mezzanine to lower mezzanine for L service
+ES334,Bowery,
+ES335,West 8 St-NY Aquarium,mezzanine (W 5 St & Brighton Ave) to Manhattan-bound Q platform
+ES336,Bowling Green,lower mezzanine to uptown 4/5 mezzanine for Bowling Green Park exit
+ES337,Bowling Green,uptown 4/5 mezzanine to lower mezzanine for downtown 4/5 service
+ES338,Bowling Green,upper mezzanine (Battery Pl & Broadway) to lower mezzanine
+ES339,Bowling Green,lower mezzanine to upper mezzanine for Battery Pl & Broadway exit
+ES340,Bowling Green,lower mezzanine to uptown 4/5 platform
+ES341,Bowling Green,lower mezzanine to uptown 4/5 platform
+ES342,Bowling Green,lower mezzanine to downtown 4/5 platform
+ES343,Bowling Green,lower mezzanine to downtown 4/5 platform
+ES345,Bowling Green,uptown 4/5 mezzanine to Bowling Green Park on Whitehall St
+ES346,Brighton Beach,Brighton 7 St & Brighton Beach Ave (NE corner) to mezzanine
+ES347,Broadway Junction,A/C mezzanine (Van Sinderen Ave) to upper mezzanine for J/Z and L service
+ES348,Smith-9 Sts,9th St & Smith St (NE corner) to intermediate mezzanine
+ES349,Smith-9 Sts,intermediate mezzanine to upper mezzanine
+ES350,High St,lower mezzanine to upper mezzanine for Cadman Plaza West & Middagh St exit
+ES351,Whitehall St-South Ferry,R/W lower mezzanine to upper mezzanine for Water St & Whitehall St exit and uptown 1 service
+ES352,Franklin Av,Fulton St & Franklin Ave entrance to S platform for Prospect Park-bound service
+ES353,Cortlandt St,north mezzanine to platform for uptown 1 service
+ES356,Jay St-MetroTech,A/C/F mezzanine (Jay St & Willoughby St) to R platform for service in both directions
+ES357,Jay St-Metro Tech,R platform to mezzanine for A/C/F service and Jay St & Willoughby St exit
+ES358X,Atlantic Av-Barclays Ctr,"Barclays Center plaza (SE corner of Atlantic Ave & Flatbush Ave) to mezzanine for B/Q service and access to Manhattan-bound 2/3, 4/5, and rest of complex"
+ES359X,Atlantic Av-Barclays Ctr,B/Q mezzanine to Barclays Center plaza (SE corner of Atlantic Ave & Flatbush Ave)
+ES360X,Fulton St,Transit Center entrance (SE corner of Fulton St & Broadway) to uptown 4/5 platform and access to rest of complex
+ES361X,Fulton St,uptown 4/5 platform level to Transit Center exit (NE corner of John St & Broadway)
+ES362X,Fulton St,uptown 4/5 platform level to Transit Center exit (Fulton St east of Broadway)
+ES363X,Fulton St,concourse to uptown 4/5 platform and access to Transit Center exit
+ES364,Fulton St,lower concourse to downtown 4/5 platform and access to street
+ES365X,Fulton St,Transit Center entrance (John St east of Broadway) to lower concourse for A/C/J/Z/2/3 & downtown 4/5 service and connection to WTC complex
+ES366X,Fulton St,lower concourse to Transit Center exit (John St east of Broadway)
+ES367,Fulton St,2/3 mezzanine (William St & Fulton St) to transfer mezzanine for A/C & Broad St-bound J/Z service and access to rest of complex
+ES368,Fulton St,A/C/J/Z transfer mezzanine to mezzanine for 2/3 service and William St & Fulton St exit
+ES369,South Ferry,Peter Minuit Plaza to mezzanine for 1 and R/W service
+ES370,South Ferry,1/R/W mezzanine to Peter Minuit Plaza in front of South Ferry Terminal
+ES371,South Ferry,1/R/W mezzanine to platform for uptown 1 service
+ES372,South Ferry,1 platform to mezzanine for Peter Minuit Plaza exit and R/W service
+ES373,South Ferry,1 mezzanine to Peter Minuit Plaza
+ES374,South Ferry,mezzanine (State St & Pearl St) to platform for uptown 1 service
+ES375,South Ferry,1 mezzanine to State St & Pearl St (SW corner)
+ES376X,Fulton St,Nassau St (between Maiden Lane & John St) to Broad St-bound J/Z platform and access to rest of complex
+ES377X,Fulton St,Broad St-bound J/Z platform to Nassau St (between Maiden Lane & John St)
+ES378X,WALLST-CLK-2/3,
+ES379X,Wall St,60 Wall St atrium (between William St & Pearl St) to mezzanine for 2/3 service
+ES380X,Cortlandt St,underpass to mezzanine (Cortlandt St & Church St) for access to street and uptown R/W service
+ES383X,Fulton St,uptown 4/5 platform level to Transit Center exit (SE corner of Fulton St & Broadway)
+ES401,Lexington Av/63 St,Lexington Ave & 63 St (NW corner) to upper mezzanine
+ES402,Lexington Av/63 St,upper mezzanine to Lexington Ave & 63 St (NW corner)
+ES403,Lexington Av/63 St,upper mezzanine (Lexington Ave & 63 St) to intermediate mezzanine
+ES404,Lexington Av/63 St,intermediate mezzanine to upper mezzanine for Lexington Ave & 63 St exit
+ES405,Lexington Av/63 St,intermediate mezzanine (Lexington Ave & 63 St) to lower mezzanine
+ES406,Lexington Av/63 St,lower mezzanine to intermediate mezzanine for Lexington Ave & 63 St exit
+ES407,Lexington Av/63 St,lower mezzanine (Lexington Ave & 63 St) to downtown platform
+ES408,Lexington Av/63 St,downtown platform to lower mezzanine for Lexington Ave & 63 St exit
+ES409,Lexington Av/63 St,lower mezzanine (Lexington Ave & 63 St) to uptown Q and Queens-bound M platform
+ES410,Lexington Av/63 St,Uptown Q/Queens-bound M platform to lower mezzanine for 63 St/Lexington Av exit
+ES411,Roosevelt Island,W Rd entrance to intermediate mezzanine
+ES412,Roosevelt Island,intermediate mezzanine to W Rd exit
+ES413,Roosevelt Island,intermediate mezzanine to W Rd exit
+ES414,Roosevelt Island,intermediate mezzanine to lower mezzanine
+ES415,Roosevelt Island,lower mezzanine to intermediate mezzanine
+ES416,Roosevelt Island,lower mezzanine to intermediate mezzanine
+ES417,Roosevelt Island,Jamaica 179 St-bound platform to lower mezzanine
+ES418,Roosevelt Island,Manhattan-bound platform to lower mezzanine
+ES419,Roosevelt Island,Jamaica 179 St-bound platform to lower mezzanine
+ES420,Roosevelt Island,Manhattan-bound platform to lower mezzanine
+ES421,21 St-Queensbridge,21 St & 41 Ave (NE corner) to mezzanine
+ES422,21 St-Queensbridge,mezzanine to 21 St & 41 Ave (NE corner)
+ES423,21 St-Queensbridge,mezzanine to Manhattan-bound platform
+ES424,21 St-Queensbridge,Manhattan-bound platform to mezzanine
+ES425,21 St-Queensbridge,mezzanine to Jamaica 179 St-bound platform
+ES426,21 St-Queensbridge,Jamaica 179 St-bound platform to mezzanine
+ES427,Jamaica Van Wyck,mezzanine to Metropolitan Ave & Jamaica Ave (NE corner)
+ES428,Jamaica Van Wyck,mezzanine to platform for service in both directions
+ES429,Jamaica Van Wyck,platform to mezzanine for 89 Ave & Van Wyck Expressway exit
+ES430,Jamaica Van Wyck,mezzanine to 89 Ave & Van Wyck Expressway (SW corner)
+ES431,Jamaica Van Wyck,89 Ave & Van Wyck Expressway (SW corner) to mezzanine
+ES432X,Sutphin Blvd-Archer Av-JFK Airport,LIRR and AirTrain Terminal (SW corner of Sutphin Blvd & Archer Ave) to mezzanine for E/J/Z service
+ES433X,Sutphin Blvd-Archer Av-JFK Airport,mezzanine to Sutphin Blvd & Archer Ave (SW corner) for connection to LIRR and AirTrain
+ES434,Sutphin Blvd-Archer Av-JFK Airport,E platform to mezzanine for Sutphin Blvd & Archer Ave exit
+ES435,Sutphin Blvd-Archer Av-JFK Airport,mezzanine (Sutphin Blvd & Archer Ave) to E platform for service in both directions and access to J/Z
+ES436,Sutphin Blvd-Archer Av-JFK Airport,J/Z platform to E platform for service in both directions and access to mezzanine
+ES437,Sutphin Blvd-Archer Av-JFK Airport,E platform to J/Z platform for service in both directions
+ES438,Jamaica Center-Parsons/Archer,mezzanine to Parsons Blvd & Archer Ave (SW corner)
+ES439,Jamaica Center-Parsons/Archer,mezzanine to Parsons Blvd & Archer Ave (SW corner)
+ES440,Jamaica Center-Parsons/Archer,mezzanine to Parsons Blvd & Archer Ave (SW corner)
+ES441,Jamaica Center-Parsons/Archer,mezzanine (153 St & Archer Ave) to J/Z platform for Brooklyn-bound service
+ES442,Jamaica Center-Parsons/Archer,J/Z platform to mezzanine for 153 St & Archer Ave exit
+ES443,Jamaica Center-Parsons/Archer,E platform to mezzanine for 153 St & Archer Ave exit
+ES444,Jamaica Center-Parsons/Archer,mezzanine (153 St & Archer Ave) to E platform for Queens-bound service
+ES445,Jamaica Center-Parsons/Archer,J/Z platform to mezzanine for Parsons Blvd & Archer Ave exit
+ES446,Jamaica Center-Parsons/Archer,mezzanine (Parsons Blvd & Archer Ave) to J/Z platform for Brooklyn-bound service
+ES447,Jamaica Center-Parsons/Archer,E platform to mezzanine for Parsons Blvd & Archer Ave exit
+ES448,61 St-Woodside,61 St & Roosevelt Ave (SE corner) to mezzanine
+ES449,74 St-Broadway,7 underpass to lower mezzanine for E/F/M/R service
+ES450,74 St-Broadway,E/F/M/R lower mezzanine to underpass for 7 service
+ES451,74 St-Broadway,E/F/M/R lower mezzanine to underpass for 7 service
+ES452,Jackson Hts-Roosevelt Av,E/F/M/R lower mezzanine to upper mezzanine for 7 service and 74 St & Roosevelt Ave exit
+ES453,Jackson Hts-Roosevelt Av,7 upper mezzanine (74 St & Roosevelt Ave) to lower mezzanine for E/F/M/R service
+ES455,Flushing-Main St,platform to Roosevelt Ave (E of Main St)
+ES456,Flushing-Main St,Roosevelt Ave (E of Main St) to platform for Manhattan-bound service
+ES457,Flushing-Main St,platform to Roosevelt Ave (E of Main St)
+ES458,Lexington Av/63 St,3rd Ave & 63 St (SE corner) to mezzanine
+ES459,Lexington Av/63 St,mezzanine to 3rd Ave & 63 St (SE corner)
+ES461X,Court Sq,G lower mezzanine to upper mezzanine for 7 service and Jackson Ave & 23rd St exit
+ES462X,Court Sq,7 upper mezzanine (Jackson Ave & 23rd St) to lower mezzanine for G service and access to E/F
+ES496X,Howard Beach-JFK Airport,Far Rockaway-bound platform to intermediate mezzanine for access to street and AirTrain station
+ES497X,Howard Beach-JFK Airport,Far Rockaway-bound intermediate mezzanine to upper mezzanine for street and AirTrain station
+ES498X,Howard Beach-JFK Airport,intermediate mezzanine to Brooklyn-bound platform
+ES499X,Howard Beach-JFK Airport,upper mezzanine to intermediate mezzanine for Brooklyn-bound service
+ES600X,Lexington Av/53 St,6/E/F mezzanine to 52 St & Lexington Av (NE corner)
+ES606X,42St/Port Authority-Bus Terminal,A/C/E mezzanine to intermediate mezzanine for 42 St & 8th Ave exit
+ES607X,42St/Port Authority-Bus Terminal,A/C/E intermediate mezzanine to 42 St & 8th Ave (SE corner)
+ES608X,Grand Central-42 St,4/5/6 mezzanine to Park Ave & 42 St (SW corner)
+ES609X,Grand Central-42 St,Park Ave & 42 St (SW corner) to mezzanine for 4/5/6 service
+ES610X,Grand Central-42 St,Intermediate mezzanine to Bowery Building (SE corner of 42 St & Park Ave)
+ES621,34 St-Hudson Yards,upper mezzanine (between 33 St & 34 St) to lower mezzanine
+ES622,34 St-Hudson Yards,upper mezzanine (between 33 St & 34 St) to lower mezzanine
+ES623,34 St-Hudson Yards,lower mezzanine to upper mezzanine for Hudson Blvd E exit (between 33 St & 34 St)
+ES624,34 St-Hudson Yards,lower mezzanine to upper mezzanine for Hudson Blvd E exit (between 33 St & 34 St)
+ES625,34 St-Hudson Yards,lower mezzanine to upper mezzanine for Hudson Blvd E exit (between 33 St & 34 St)
+ES626,34 St-Hudson Yards,Hudson Blvd E (between 33 St & 34 St) to upper mezzanine
+ES627,34 St-Hudson Yards,Hudson Blvd E (between 33 St & 34 St) to upper mezzanine
+ES628,34 St-Hudson Yards,upper mezzanine to Hudson Blvd E (between 33 St & 34 St)
+ES629,34 St-Hudson Yards,upper mezzanine to Hudson Blvd E (between 33 St & 34 St)
+ES630,34 St-Hudson Yards,upper mezzanine to Hudson Blvd E & 35 St (SW corner)
+ES631,34 St-Hudson Yards,Hudson Blvd E & 35 St (SW corner) to upper mezzanine
+ES632,34 St-Hudson Yards,upper mezzanine to Hudson Blvd E & 35 St (SW corner)
+ES633,34 St-Hudson Yards,upper mezzanine (Hudson Blvd E & 35 St) to lower mezzanine
+ES634,34 St-Hudson Yards,upper mezzanine (Hudson Blvd E & 35 St) to lower mezzanine
+ES635,34 St-Hudson Yards,lower mezzanine to upper mezzanine for Hudson Blvd E & 35 St exit
+ES636,34 St-Hudson Yards,lower mezzanine to upper mezzanine for Hudson Blvd E & 35 St exit
+ES637X,Grand Central-42 St,Platform level for Shuttle service to 42 St and Vanderbilt Ave (NE Corner)
+ES638X,Grand Central-42 St,Platform level for Shuttle service to 42 St and Vanderbilt Ave (NE Corner)
+ES639X,Grand Central-42 St,42 St and Vanderbilt Ave (NE corner) to platform level for Shuttle service
+ES640X,Grand Central-42 St,Shuttle platform to LIRR “Madison Concourse” below
+ES641X,Grand Central-42 St,LIRR “Madison Concourse” to Shuttle platform
