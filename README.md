@@ -108,7 +108,7 @@ UpLift now records **real elevator outages** from SEPTA's public elevator outage
 
 **How to read the timestamps:** the logger commits only when an outage starts, ends or changes wording, plus once a day. So the true return-to-service time falls between `last_confirmed_out_utc` and `resolved_seen_utc`. Outages already in progress at the first check (9, on November 30, 2026) are marked `out_before_logging_began = yes`, because their real start times are unknown.
 
-**Why this matters:** the model above is trained on synthetic data. After a few months, this log will give real outage frequency and duration for every SEPTA elevator. That's the outcome label UpLift needs for training on real data, and the evidence advocates need to show which stations strand Disabled riders most often.
+**Why this matters:** the model above learned from New York's records, and it hasn't been tested on SEPTA's. After a few months, this log will give real outage frequency and duration for every SEPTA elevator. That's the outcome label UpLift needs to train and test on SEPTA's elevators, and the evidence advocates need to show which stations strand Disabled riders most often.
 
 [![A red tiled wall with three closed steel elevator doors, each with a paper notice taped to it, under the words: Elevator Watch. Which SEPTA elevators are out right now, and which keep breaking?](elevator-watch/og-image.png)](https://meyeringn.github.io/uplift-transit/elevator-watch/)
 
@@ -255,7 +255,7 @@ UpLift is designed to work for any transit system on earth, through four mechani
 
 **Nico Meyering, MPA**
 Philadelphia, PA
-[LinkedIn](https://www.linkedin.com/in/nicolasmeyering) · [nicmeyering@gmail.com](mailto:nicmeyering@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/nicolasmeyering) · [meyeringn@gmail.com](mailto:meyeringn@gmail.com)
 
 *Chairman, Philadelphia Mayor’s Commission on People with Disabilities*
 *Steering Committee, Transit Forward Philadelphia*
