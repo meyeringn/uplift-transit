@@ -16,8 +16,75 @@
       "months_ahead": 1,
       "trained_through": "2026-10",
       "evidence": "https://github.com/meyeringn/uplift-transit/blob/01fa18befa09dc37e3beaa90a99f238b4efd4927/outputs/mta/risk_latest.csv",
+      "result": {
+        "scored_utc": "2026-12-22T14:26:00Z",
+        "mta_data_updated_utc": "2026-12-11T16:18:51Z",
+        "machines": 692,
+        "not_reported": 6,
+        "long_outages": 37,
+        "new_long_outages": 21,
+        "uplift": {
+          "flagged": 69,
+          "caught": 19,
+          "caught_new": 4
+        },
+        "past_year": {
+          "flagged": 70,
+          "caught": 18,
+          "caught_new": 6
+        },
+        "last_month": {
+          "flagged": 70,
+          "caught": 18,
+          "caught_new": 3
+        }
+      }
+    },
+    {
+      "month": "2026-12",
+      "data_month": "2026-11",
+      "filed_utc": "2026-12-22T14:26:00Z",
+      "kind": "blind",
+      "machines": 697,
+      "flagged": 70,
+      "sha256": "10c104a79ea73a69e1b3a40152500250a8fd90847e85d6e4d29af01673110e7c",
+      "months_ahead": 1,
+      "trained_through": "2026-11",
+      "mta_data_updated_utc": "2026-12-11T16:18:51Z",
+      "result": null
+    },
+    {
+      "month": "2027-01",
+      "data_month": "2026-11",
+      "filed_utc": "2026-12-22T14:26:00Z",
+      "kind": "ahead",
+      "machines": 697,
+      "flagged": 70,
+      "sha256": "2277573870782a0fddde595c8c84c605b5ec15a651723e26ca3155f017dc6869",
+      "months_ahead": 2,
+      "trained_through": "2026-11",
+      "mta_data_updated_utc": "2026-12-11T16:18:51Z",
       "result": null
     }
   ],
-  "totals": null
+  "totals": {
+    "months": 1,
+    "long_outages": 37,
+    "new_long_outages": 21,
+    "uplift": {
+      "flagged": 69,
+      "caught": 19,
+      "caught_new": 4
+    },
+    "past_year": {
+      "flagged": 70,
+      "caught": 18,
+      "caught_new": 6
+    },
+    "last_month": {
+      "flagged": 70,
+      "caught": 18,
+      "caught_new": 3
+    }
+  }
 }
