@@ -30,16 +30,17 @@ import io
 import json
 import math
 import sys
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS))
+from fetch_mta import PORTAL as API, download, fetch as get  # noqa: E402
+
 DATA = ROOT / "scorecard" / "data"
 LEDGER = DATA / "scorecard.json"
 BACKTEST = ROOT / "outputs" / "mta" / "two_months_ahead.json"
-API = "https://data.ny.gov"
 DATASET = "rc78-7x78"
 LINE = 0.90
 SHARE = 0.10
@@ -111,18 +112,6 @@ def totals(entries):
     return t
 
 
-def get(url, tries=3):
-    err = None
-    for _ in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "uplift-transit (github.com/meyeringn/uplift-transit)"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return r.read()
-        except Exception as e:  # retry, then stop loudly
-            err = e
-    raise SystemExit(f"Could not download {url}: {err}")
-
-
 def latest_published():
     return json.loads(get(f"{API}/resource/{DATASET}.json?$select=max(month)"))[0]["max_month"][:7]
 
@@ -141,7 +130,6 @@ def is_new(latest, ledger):
 # ---------- the model (needs pandas and xgboost) ----------
 def frames(raw_avail, raw_inv):
     import pandas as pd
-    sys.path.insert(0, str(SCRIPTS))
     import mta_features as F
     raw = pd.read_csv(io.BytesIO(raw_avail), low_memory=False)
     clean = F.load_availability(raw)
@@ -214,8 +202,7 @@ def save(ledger):
 def run():
     ledger, now = load_ledger(), datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     updated = data_updated()
-    F, clean, table, names = frames(get(f"{API}/api/views/{DATASET}/rows.csv?accessType=DOWNLOAD"),
-                                    get(f"{API}/api/views/94fv-bak7/rows.csv?accessType=DOWNLOAD"))
+    F, clean, table, names = frames(download(DATASET), download("94fv-bak7"))
     latest = str(clean["month"].max())
     for e in ledger["entries"]:
         if e["result"] or e["month"] > latest:
@@ -295,7 +282,6 @@ def main(argv):
             with open(argv[2], "a", encoding="utf-8") as f:
                 f.write(f"new={'true' if new else 'false'}\n")
         return
-    sys.path.insert(0, str(SCRIPTS))
     {"run": run, "backtest": backtest, "seed": seed}.get(cmd, lambda: sys.exit(__doc__))()
 
 
