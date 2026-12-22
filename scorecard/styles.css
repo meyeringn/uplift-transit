@@ -1,0 +1,97 @@
+/* On the Record: a scoreboard. Big numbers, and under each one a row of cells, one per long outage.
+   Legal colour pairings (WCAG), computed in tests/core.test.js:
+     --white on --deep · --ink, --muted, --teal on --paper and --white · --mint on --deep
+   Teal always means UpLift. The simple rules are ink. Caught or missed is filled or hollow, never colour alone. */
+@font-face { font-family: 'Anybody'; src: url('../elevator-watch/fonts/anybody-latin-wdth-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('../elevator-watch/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+:root {
+  --deep: #083f44;
+  --teal: #0b5d63;
+  --mint: #a9e5dc;
+  --paper: #eef2f0;
+  --white: #ffffff;
+  --ink: #14191a;
+  --muted: #445053;
+  --line: #6c797c;
+  --sign: 'Anybody', 'Arial Narrow', system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.5 var(--body); }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1.1rem, 3.5vw, 3rem); }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--teal); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 0.16em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 6px var(--mint); }
+.skip { position: absolute; left: 1rem; top: -5rem; background: var(--mint); color: var(--ink); padding: 0.75rem 1rem; font-weight: 700; z-index: 10; }
+.skip:focus { top: 1rem; }
+main:focus { outline: none; box-shadow: none; }
+
+.head { background: var(--deep); color: var(--white); padding: 1.1rem 0 3rem; }
+.head :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 6px var(--ink); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-weight: 600; }
+.lang { font: 700 1rem var(--body); background: var(--white); color: var(--ink); border: 0; border-radius: 999px; padding: 0.5rem 1.2rem; min-height: 44px; cursor: pointer; flex: none; }
+.lang:hover { background: var(--mint); }
+h1 { font: 800 clamp(3.6rem, 13vw, 9.5rem)/0.85 var(--sign); font-stretch: 62%; margin: 0.35em 0 0.25em -0.03em; text-wrap: balance; }
+.tagline { font: 700 clamp(1.4rem, 2.6vw, 1.9rem)/1.2 var(--body); max-width: 34ch; color: var(--mint); }
+.intro { max-width: 42rem; margin-top: 1rem; }
+
+section { margin-top: 4rem; }
+h2 { font: 800 clamp(1.8rem, 3.6vw, 2.7rem)/1.02 var(--sign); font-stretch: 80%; text-wrap: balance; }
+h3 { font: 800 1.45rem/1.1 var(--sign); font-stretch: 80%; margin-top: 2.25rem; }
+.sub { color: var(--muted); max-width: 44rem; margin-top: 0.6rem; }
+.status { margin-top: 2rem; }
+.status.quiet { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.board { list-style: none; margin: 1.75rem 0 0; padding: 0; border-top: 3px solid var(--ink); }
+.board li { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; align-items: end; padding: 1rem 0 1.1rem; border-bottom: 2px solid var(--line); }
+.who { font-weight: 700; font-size: 1.15rem; line-height: 1.2; }
+.count { white-space: nowrap; }
+.count strong { font: 900 4rem/0.8 var(--sign); font-stretch: 55%; }
+.uplift .count strong, .uplift .who { color: var(--teal); }
+.cells { grid-column: 1 / -1; display: flex; gap: clamp(1px, 0.3vw, 4px); }
+.cell { flex: 1 1 0; height: 1.75rem; border: 2px solid var(--line); background: var(--white); }
+.cell.hit { background: var(--ink); border-color: var(--ink); }
+.uplift .cell.hit { background: var(--teal); border-color: var(--teal); }
+.key { list-style: none; display: flex; gap: 1.5rem; margin: 1rem 0 0; padding: 0; font-weight: 600; }
+.key li { display: flex; align-items: center; gap: 0.5rem; }
+.key .cell { flex: none; width: 1rem; height: 1.4rem; }
+@media (min-width: 48rem) {
+  .board li { grid-template-columns: 13rem 8.5rem 1fr; align-items: center; }
+  .cells { grid-column: auto; }
+  .cell { height: 3.25rem; }
+}
+
+.verdict { background: var(--white); border: 3px solid var(--ink); padding: clamp(1.25rem, 3vw, 2.25rem); }
+.verdict p { max-width: 44rem; margin-top: 0.75rem; font-size: 1.2rem; }
+.pips { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
+.pips[hidden] { display: none; }
+.pip { width: 2.25rem; height: 0.9rem; border: 2px solid var(--ink); }
+.pip.on { background: var(--ink); }
+
+table { border-collapse: collapse; width: 100%; margin-top: 1.25rem; }
+th, td { text-align: start; padding: 0.75rem 0.9rem 0.75rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th:last-child, td:last-child { padding-inline-end: 0; }
+thead th { border-bottom: 3px solid var(--ink); }
+@media (max-width: 30rem) { th, td { padding-inline-end: 0.6rem; overflow-wrap: break-word; hyphens: auto; } }
+.num { text-align: end; font-variant-numeric: tabular-nums; }
+td.num { font: 800 1.5rem/1.1 var(--sign); font-stretch: 65%; }
+.station { display: block; font-size: 1.15rem; }
+.detail { display: block; font-weight: 400; color: var(--muted); font-size: 1rem; line-height: 1.35; }
+.was-out { font-weight: 700; }
+.kind { display: inline-block; border: 2px solid var(--ink); padding: 0 0.5rem; font-size: 0.95rem; font-weight: 700; line-height: 1.5; }
+.kind.ahead { background: var(--ink); color: var(--white); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
+.filters p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; }
+label { font-weight: 700; }
+select { max-width: 100%; font: 1rem var(--body); min-height: 48px; padding: 0.4rem 0.75rem; border: 3px solid var(--ink); border-radius: 0; background: var(--white); color: var(--ink); }
+
+.rules, .links { max-width: 44rem; padding-inline-start: 1.25rem; margin: 1.25rem 0 0; }
+.rules li, .links li { margin: 0.6rem 0; }
+.foot { background: var(--ink); color: var(--white); padding: 1.75rem 0 2.25rem; margin-top: 4.5rem; }
+.foot p { max-width: 50rem; }
+
+@media (forced-colors: active) { .cell.hit, .pip.on { background: CanvasText; forced-color-adjust: none; } }
+@media print { .head { background: none; color: var(--ink); } .tagline { color: var(--ink); } .lang, .skip, .filters { display: none; } }

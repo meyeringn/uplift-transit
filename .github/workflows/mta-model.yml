@@ -2,10 +2,10 @@ name: Model tests (real MTA data)
 
 on:
   pull_request:
-    paths: ["scripts/**", "tests/**", "data/mta/**", "outputs/mta/**", "README.md", "requirements.txt", ".github/workflows/mta-model.yml"]
+    paths: ["scripts/**", "tests/**", "data/mta/**", "outputs/mta/**", "scorecard/data/**", "README.md", "requirements.txt", ".github/workflows/mta-model.yml"]
   push:
     branches: [main]
-    paths: ["scripts/**", "tests/**", "data/mta/**", "outputs/mta/**", "README.md", ".github/workflows/mta-model.yml"]
+    paths: ["scripts/**", "tests/**", "data/mta/**", "outputs/mta/**", "scorecard/data/**", "README.md", ".github/workflows/mta-model.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,8 @@ jobs:
       - name: Unit tests (logger, features, README numbers)
         run: python -m unittest discover tests -v
       - name: Rebuild the model from the committed snapshot
-        run: python scripts/train_mta.py
+        run: |
+          python scripts/train_mta.py
+          python scripts/scorecard.py backtest
       - name: The committed results must be reproducible
-        run: git diff --exit-code -- outputs/mta/metrics.json outputs/mta/importance.csv
+        run: git diff --exit-code -- outputs/mta/metrics.json outputs/mta/importance.csv outputs/mta/two_months_ahead.json

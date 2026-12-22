@@ -2,10 +2,10 @@ name: Elevator Watch tests
 
 on:
   pull_request:
-    paths: ["elevator-watch/**", "data/septa-elevator/**", ".github/workflows/elevator-watch.yml"]
+    paths: ["elevator-watch/**", "scorecard/**", "data/septa-elevator/**", ".github/workflows/elevator-watch.yml"]
   push:
     branches: [main]
-    paths: ["elevator-watch/**", ".github/workflows/elevator-watch.yml"]
+    paths: ["elevator-watch/**", "scorecard/**", ".github/workflows/elevator-watch.yml"]
   workflow_dispatch:
 
 permissions:
@@ -20,4 +20,4 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
-      - run: node --test elevator-watch/tests/*.test.js
+      - run: node --test elevator-watch/tests/*.test.js scorecard/tests/*.test.js

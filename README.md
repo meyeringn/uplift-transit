@@ -65,6 +65,16 @@ UpLift now learns from **real records**: the MTA's own monthly figures for every
 
 ![Bar chart of the ten signals the model leans on most in the test months, led by time since the last major improvement, evening-rush availability, this month's availability and the 12-month average availability.](outputs/mta/uplift%20mta%20importance.png)
 
+### On the record: forecasts filed first, then scored
+
+**[See the record](https://meyeringn.github.io/uplift-transit/scorecard/).** Each month UpLift files a list of the machines it expects to have a long outage, and scores it when the MTA publishes the real numbers. The two no-model rules are scored beside it.
+
+**First result, November 2026:** UpLift caught **19 of 37** long outages. The two rules caught **18 each**. Among the 21 outages that hit machines that had been running fine, UpLift caught 4 and the rules caught 6 and 3. One month is far too few to call, so no winner is named before six are scored.
+
+- The November list was public in this repo at 12:29 UTC on December 11, 2026. The MTA updated its data at 16:18 UTC that day.
+- The MTA publishes around the 11th of the next month, so a next-month forecast always lands partway through that month. From January 2027, UpLift forecasts **two months out**, so each list is filed before its month begins. That is harder: on the 2024 to 2026 test months, checking the riskiest 10% caught 50% of long outages, against 48% for the best rule ([numbers](outputs/mta/two_months_ahead.json)).
+- Filed lists are never edited. Each one's SHA-256 is stored, and a test checks it. Rules and code: `scripts/scorecard.py`.
+
 **What it does not do yet:**
 
 - **It has not been tested on SEPTA.** SEPTA does not publish a month-by-month record for each machine, and this repo's own SEPTA log only began on November 30, 2026. That is far too short to test a model against. Issue #6 stays open for this.
