@@ -29,8 +29,8 @@ The UpLift feature schema includes continuous variables (equipment age, temperat
 **3. Compatibility with SHAP explainability**
 Transit agencies cannot act on a black box. Maintenance schedulers need to know *why* a unit was flagged — is it age? Weather? A pattern of prior failures? XGBoost’s tree structure integrates cleanly with SHAP (SHapley Additive exPlanations), producing feature-level explanations for every prediction.
 
-**4. Interpretable probability outputs**
-XGBoost produces calibrated probability scores (0.00–1.00) per equipment unit, not just binary predictions. This enables the tiered risk ranking system (Monitor / Elevated / High / Critical) that makes UpLift operationally useful.
+**4. Graded risk scores**
+XGBoost produces a risk score (0.00–1.00) per equipment unit, not just a yes or no. The scores rank machines well, but they are not calibrated probabilities: on real MTA test data the model predicted a 7.9% average risk and 4.8% of machine-months had a long outage (`outputs/mta/uncertainty.json`). This enables the tiered risk ranking system (Monitor / Elevated / High / Critical) that makes UpLift operationally useful.
 
 -----
 

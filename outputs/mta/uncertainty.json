@@ -1,0 +1,299 @@
+{
+  "method": "2000 resamples of whole machines, 95% percentile ranges, seed 2026",
+  "all_machines": {
+    "rows": 21415,
+    "machines": 698,
+    "ranges": {
+      "model": {
+        "auc_roc": {
+          "value": 0.849,
+          "range95": [
+            0.822,
+            0.873
+          ]
+        },
+        "avg_precision": {
+          "value": 0.446,
+          "range95": [
+            0.345,
+            0.532
+          ]
+        },
+        "recall_top10": {
+          "value": 0.559,
+          "range95": [
+            0.482,
+            0.625
+          ]
+        }
+      },
+      "last_month": {
+        "auc_roc": {
+          "value": 0.774,
+          "range95": [
+            0.739,
+            0.805
+          ]
+        },
+        "avg_precision": {
+          "value": 0.396,
+          "range95": [
+            0.3,
+            0.483
+          ]
+        },
+        "recall_top10": {
+          "value": 0.526,
+          "range95": [
+            0.456,
+            0.588
+          ]
+        }
+      },
+      "past_year": {
+        "auc_roc": {
+          "value": 0.82,
+          "range95": [
+            0.789,
+            0.847
+          ]
+        },
+        "avg_precision": {
+          "value": 0.349,
+          "range95": [
+            0.24,
+            0.445
+          ]
+        },
+        "recall_top10": {
+          "value": 0.5,
+          "range95": [
+            0.412,
+            0.573
+          ]
+        }
+      }
+    },
+    "model_minus_rule": {
+      "last_month": {
+        "auc_roc": {
+          "value": 0.075,
+          "range95": [
+            0.059,
+            0.092
+          ]
+        },
+        "avg_precision": {
+          "value": 0.05,
+          "range95": [
+            0.026,
+            0.07
+          ]
+        },
+        "recall_top10": {
+          "value": 0.033,
+          "range95": [
+            0.002,
+            0.06
+          ]
+        }
+      },
+      "past_year": {
+        "auc_roc": {
+          "value": 0.029,
+          "range95": [
+            0.019,
+            0.04
+          ]
+        },
+        "avg_precision": {
+          "value": 0.096,
+          "range95": [
+            0.07,
+            0.124
+          ]
+        },
+        "recall_top10": {
+          "value": 0.06,
+          "range95": [
+            0.037,
+            0.086
+          ]
+        }
+      }
+    }
+  },
+  "running_fine_this_month": {
+    "rows": 20258,
+    "machines": 698,
+    "ranges": {
+      "model": {
+        "auc_roc": {
+          "value": 0.774,
+          "range95": [
+            0.749,
+            0.798
+          ]
+        },
+        "avg_precision": {
+          "value": 0.132,
+          "range95": [
+            0.1,
+            0.168
+          ]
+        },
+        "recall_top10": {
+          "value": 0.381,
+          "range95": [
+            0.321,
+            0.442
+          ]
+        }
+      },
+      "last_month": {
+        "auc_roc": {
+          "value": 0.651,
+          "range95": [
+            0.621,
+            0.683
+          ]
+        },
+        "avg_precision": {
+          "value": 0.074,
+          "range95": [
+            0.06,
+            0.091
+          ]
+        },
+        "recall_top10": {
+          "value": 0.299,
+          "range95": [
+            0.256,
+            0.344
+          ]
+        }
+      },
+      "past_year": {
+        "auc_roc": {
+          "value": 0.741,
+          "range95": [
+            0.715,
+            0.765
+          ]
+        },
+        "avg_precision": {
+          "value": 0.1,
+          "range95": [
+            0.075,
+            0.134
+          ]
+        },
+        "recall_top10": {
+          "value": 0.331,
+          "range95": [
+            0.272,
+            0.389
+          ]
+        }
+      }
+    },
+    "model_minus_rule": {
+      "last_month": {
+        "auc_roc": {
+          "value": 0.123,
+          "range95": [
+            0.097,
+            0.149
+          ]
+        },
+        "avg_precision": {
+          "value": 0.058,
+          "range95": [
+            0.033,
+            0.083
+          ]
+        },
+        "recall_top10": {
+          "value": 0.082,
+          "range95": [
+            0.031,
+            0.13
+          ]
+        }
+      },
+      "past_year": {
+        "auc_roc": {
+          "value": 0.033,
+          "range95": [
+            0.019,
+            0.049
+          ]
+        },
+        "avg_precision": {
+          "value": 0.032,
+          "range95": [
+            0.018,
+            0.044
+          ]
+        },
+        "recall_top10": {
+          "value": 0.05,
+          "range95": [
+            0.011,
+            0.089
+          ]
+        }
+      }
+    }
+  },
+  "calibration": {
+    "mean_predicted": 0.079,
+    "actual_rate": 0.048,
+    "brier": 0.0351,
+    "brier_always_guess_average": 0.0453,
+    "bins": [
+      {
+        "from": 0,
+        "to": 0.02,
+        "rows": 1998,
+        "predicted": 0.016,
+        "actual": 0.003
+      },
+      {
+        "from": 0.02,
+        "to": 0.05,
+        "rows": 9600,
+        "predicted": 0.033,
+        "actual": 0.012
+      },
+      {
+        "from": 0.05,
+        "to": 0.1,
+        "rows": 5871,
+        "predicted": 0.071,
+        "actual": 0.035
+      },
+      {
+        "from": 0.1,
+        "to": 0.2,
+        "rows": 2612,
+        "predicted": 0.135,
+        "actual": 0.081
+      },
+      {
+        "from": 0.2,
+        "to": 0.4,
+        "rows": 791,
+        "predicted": 0.269,
+        "actual": 0.183
+      },
+      {
+        "from": 0.4,
+        "to": 1.0,
+        "rows": 543,
+        "predicted": 0.651,
+        "actual": 0.63
+      }
+    ]
+  }
+}

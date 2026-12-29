@@ -8,6 +8,8 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 - Elevator Watch: say that the model is trained and tested on real MTA data and has not been tested on SEPTA. The page still said "synthetic data" after #12.
 - Elevator Watch: "at least" durations now round down, so the page never claims more time than the log shows.
 - Pin every GitHub Action to an exact commit, add an OpenSSF Scorecard check, a standard row of README badges, and this changelog.
+- Add 95% ranges to the real-data results (`scripts/uncertainty_mta.py`). UpLift's lead over both no-model rules holds up on every measure.
+- Correct the methodology: UpLift's scores are not calibrated probabilities. They run high, so use them to rank machines.
 - Add a share image for Elevator Watch (#11, 2026-12-11)
 - Train and test UpLift on real MTA elevator and escalator data (#12, 2026-12-11)
 - Data workflow: run its push trigger on main only (#9, 2026-12-10)

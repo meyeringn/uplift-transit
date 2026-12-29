@@ -4,7 +4,7 @@ Model that predicts elevator and escalator failures a month ahead (XGBoost), fro
 
 ## Commands
 - `python3 -m unittest discover tests`: tests for the outage logger, the MTA feature builder (including a no-leakage check) and the README's real-data numbers. Run after changing `scripts/`.
-- `python3 scripts/fetch_mta.py`: refresh the MTA snapshots in `data/mta/` (needs data.ny.gov). `python3 scripts/train_mta.py`: rebuild `outputs/mta/` from them (about 15 seconds, repeatable). If the numbers change, update the README's real-data section in the same commit.
+- `python3 scripts/fetch_mta.py`: refresh the MTA snapshots in `data/mta/` (needs data.ny.gov). `python3 scripts/train_mta.py`: rebuild `outputs/mta/` from them (about 15 seconds, repeatable). If the numbers change, run `python3 scripts/uncertainty_mta.py` (error ranges and calibration, about 40 seconds) and update the README's real-data section in the same commit.
 - `python3 scripts/log_septa_elevators.py`: standard library only. The `septa-elevator-log` workflow runs it on a schedule and commits to `data/septa-elevator/`, so pull before you push.
 - `node --test elevator-watch/tests/*.test.js`: Elevator Watch logic, the real log, EN/ES parity and copy rules. Run after changing `elevator-watch/`.
 - `node .github/a11y/axe-check.mjs`: accessibility check (WCAG 2.2 AA) on Elevator Watch; runs on every pull request.
