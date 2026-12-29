@@ -19,3 +19,8 @@ Model that predicts elevator and escalator failures a month ahead (XGBoost), fro
 - Every statistic in the README and docs needs a citation.
 - Use identity-first language: "Disabled riders", "Disabled people". Never "people with disabilities", except in official names and cited titles.
 - Don't commit `__pycache__/` or `.ipynb_checkpoints/`.
+
+## Before you say it's done
+- A Stop hook (`.claude/hooks/tests-before-done.sh`) runs the tests when files have changed, and sends you back if they fail.
+- Show proof: the command you ran and its output, or a screenshot of the page. "All tests pass" isn't enough by itself.
+- Ask the `change-reviewer` agent to review the diff before you open a pull request.
