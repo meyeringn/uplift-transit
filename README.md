@@ -59,7 +59,20 @@ UpLift now learns from **real records**: the MTA's own monthly figures for every
 - The model beats both rules on every measure, but **modestly**. A lot of the warning is already in a machine's recent availability, and a simple rule picks that up.
 - The case that matters most for riders is a machine that is **working now and goes down next month** (3% of those machine-months). There the model's average precision is 0.13, against 0.10 for the best rule. That is better, but it is not yet a reliable early warning on its own.
 - The strongest signals are **time since the machine's last major improvement** and **evening-rush availability**.
+- **The edge is small, but it isn't luck.** We resampled the 698 test machines 2,000 times. The model stayed ahead of both rules on every measure (table below).
+- **Its percentages run high.** Across the test months it predicted a 7.9% average risk, and 4.8% happened. Use it to rank machines, not as a literal chance of failure.
 - On a second question, three or more breakdowns next month, the model scores AUC-ROC 0.896 against 0.860 for the best rule (a machine's 12-month breakdown average).
+
+**How sure are we?** Each range covers 95% of the resamples. A lead whose whole range is above zero held up.
+
+|UpLift's lead over each rule                             |Over "bad months in the past year"|Over "availability last month"|
+|---------------------------------------------------------|---------------------------------:|-----------------------------:|
+|AUC-ROC                                                  |+0.029 (0.019 to 0.040)|+0.075 (0.059 to 0.092)|
+|Average precision                                        |+0.096 (0.070 to 0.124)|+0.050 (0.026 to 0.070)|
+|Long outages caught in the riskiest 10%, in points       |+6.0 (3.7 to 8.6)|+3.3 (0.2 to 6.0)|
+|Machines running fine this month: average precision      |+0.032 (0.018 to 0.044)|+0.058 (0.033 to 0.083)|
+
+These ranges show how much the result depends on which machines were tested. They can't show how the model would do in a different year or on SEPTA. Code: `scripts/uncertainty_mta.py`. Results: `outputs/mta/uncertainty.json`.
 
 ![Bar chart: flagging the riskiest 10% of MTA elevators and escalators each month catches 56% of next month's long outages with the UpLift model, 50% with a rule based on bad months in the past year, and 53% with a rule based on last month's availability. Test months 2024-01 to 2026-10.](outputs/mta/uplift%20mta%20capture.png)
 
@@ -258,7 +271,7 @@ Philadelphia, PA
 [LinkedIn](https://www.linkedin.com/in/nicolasmeyering) · [meyeringn@gmail.com](mailto:meyeringn@gmail.com)
 
 *Chairman, Philadelphia Mayor’s Commission on People with Disabilities*
-*Steering Committee, Transit Forward Philadelphia*
+*Executive Committee, Transit Forward Philadelphia*
 *VP of Growth & Partnerships, Net Impact Philadelphia*
 
 -----

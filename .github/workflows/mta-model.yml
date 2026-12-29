@@ -21,6 +21,8 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install pandas==3.0.5 numpy==2.5.3 xgboost==3.4.1 scikit-learn==1.8.0 matplotlib==3.11.2
+      - name: The error ranges must be reproducible too
+        run: python scripts/uncertainty_mta.py > /dev/null && git diff --exit-code -- outputs/mta/uncertainty.json
       - name: Unit tests (logger, features, README numbers)
         run: python -m unittest discover tests -v
       - name: Rebuild the model from the committed snapshot
