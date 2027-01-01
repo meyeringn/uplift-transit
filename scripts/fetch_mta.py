@@ -6,7 +6,9 @@ so the model can be rebuilt offline from exactly the same data.
 
     python3 scripts/fetch_mta.py
 """
+import csv
 import gzip
+import io
 import json
 import sys
 import urllib.request
@@ -30,8 +32,27 @@ DATASETS = {
 }
 
 
+PORTAL = "https://data.ny.gov"
+
+
 def csv_url(dataset_id):
-    return f"https://data.ny.gov/api/views/{dataset_id}/rows.csv?accessType=DOWNLOAD"
+    """The portal's supported API. Its older rows.csv export was switched off on December 22, 2026."""
+    return f"{PORTAL}/resource/{dataset_id}.csv?$limit=5000000&$order=:id"
+
+
+def download(dataset_id):
+    """The whole table as CSV, under the column headings shown on the portal, with its row count checked."""
+    text = fetch(csv_url(dataset_id)).decode("utf-8")
+    rows = list(csv.reader(io.StringIO(text)))
+    columns = json.loads(fetch(f"{PORTAL}/api/views/{dataset_id}.json"))["columns"]
+    title = {c["fieldName"]: c["name"] for c in columns}
+    rows[0] = [title.get(h, h) for h in rows[0]]
+    expected = int(json.loads(fetch(f"{PORTAL}/resource/{dataset_id}.json?$select=count(*)"))[0]["count"])
+    if len(rows) - 1 != expected:
+        raise SystemExit(f"{dataset_id}: got {len(rows) - 1} rows, but the portal reports {expected}")
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerows(rows)
+    return out.getvalue().encode("utf-8")
 
 
 def fetch(url, tries=3):
@@ -52,7 +73,7 @@ def main():
     meta = {}
     for name, d in DATASETS.items():
         url = csv_url(d["id"])
-        body = fetch(url)
+        body = download(d["id"])
         rows = body.count(b"\n") - 1
         if rows < 10:
             raise SystemExit(f"{name}: only {rows} rows, refusing to overwrite the snapshot")

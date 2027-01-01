@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: https://meyeringn.goatcounter.com; connect-src 'self' https://meyeringn.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#083f44">
+  <title>On the Record: UpLift's elevator forecasts</title>
+  <meta name="description" content="UpLift predicts which New York subway elevators and escalators will be out, files the list before the answer is known, and scores it in public.">
+  <meta property="og:title" content="On the Record">
+  <meta property="og:description" content="Can a model tell which New York subway elevators and escalators will be out next? Predictions filed first, scored in public, misses included.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://meyeringn.github.io/uplift-transit/scorecard/">
+  <meta property="og:image" content="https://meyeringn.github.io/uplift-transit/scorecard/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="White words on dark teal: On the record. Can a model tell which subway elevators will be out next? Filed first. Scored in public. Misses included.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../elevator-watch/gc.js"></script>
+  <script data-goatcounter="https://meyeringn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i="skip">Skip to content</a>
+
+  <header class="head">
+    <div class="wrap">
+      <div class="top">
+        <p data-i="eyebrow">UpLift's public forecast record</p>
+        <button type="button" class="lang" id="lang" lang="es" data-i="langSwitch">En español</button>
+      </div>
+      <h1 data-i="title">On the record</h1>
+      <p class="tagline" data-i="tagline">Can a model tell which New York subway elevators and escalators will be out next?</p>
+      <p class="intro" data-i="intro">UpLift files its list before the answer is known. When the MTA publishes the real numbers, the list is scored here, misses included.</p>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="wrap">
+    <p id="status" class="status" role="status" data-i="loading">Loading the record…</p>
+
+    <section aria-labelledby="score-h" id="score" hidden>
+      <h2 id="score-h"></h2>
+      <p id="score-sub" class="sub"></p>
+      <ul id="board" class="board"></ul>
+      <ul class="key" aria-hidden="true">
+        <li><span class="cell hit"></span><span data-i="gridKeyHit">Caught</span></li>
+        <li><span class="cell"></span><span data-i="gridKeyMiss">Missed</span></li>
+      </ul>
+      <p class="sub" data-i="gridNote"></p>
+      <p id="grid-alt" class="sub"></p>
+      <h3 data-i="newHeading">The harder question</h3>
+      <p id="new-body" class="sub"></p>
+    </section>
+
+    <section aria-labelledby="verdict-h" class="verdict">
+      <h2 id="verdict-h" data-i="verdictHeading">Is the model better than a simple rule?</h2>
+      <p id="verdict"></p>
+      <div id="pips" class="pips" role="img"></div>
+    </section>
+
+    <section aria-labelledby="record-h">
+      <h2 id="record-h" data-i="recordHeading">Every forecast on file</h2>
+      <p class="sub" data-i="recordSub"></p>
+      <table id="record"></table>
+    </section>
+
+    <section aria-labelledby="list-h">
+      <h2 id="list-h" data-i="listHeading">What UpLift flagged</h2>
+      <p class="sub"><span data-i="tripNote"></span> <a href="https://www.mta.info/elevator-escalator-status" data-i="tripLink">MTA elevator and escalator status</a></p>
+      <div class="filters">
+        <p><label for="month" data-i="monthLabel">Month</label> <select id="month"></select></p>
+        <p><label for="type" data-i="typeLabel">Show</label> <select id="type"></select></p>
+      </div>
+      <p id="showing" class="sub" aria-live="polite"></p>
+      <table id="list"></table>
+    </section>
+
+    <section aria-labelledby="about-h">
+      <h2 id="about-h" data-i="aboutHeading">The rules</h2>
+      <ul class="rules">
+        <li data-i="rule1"></li><li data-i="rule2"></li><li data-i="rule3"></li><li data-i="rule4"></li><li data-i="rule5"></li><li data-i="rule6"></li>
+      </ul>
+      <p class="sub" data-i="aboutSepta"></p>
+      <ul class="links">
+        <li><a href="https://github.com/meyeringn/uplift-transit/tree/main/scorecard/data" data-i="linkData">All forecasts and results (CSV and JSON)</a></li>
+        <li><a href="https://github.com/meyeringn/uplift-transit/blob/main/scripts/scorecard.py" data-i="linkCode">The scoring code</a></li>
+        <li><a href="https://github.com/meyeringn/uplift-transit/blob/01fa18befa09dc37e3beaa90a99f238b4efd4927/outputs/mta/risk_latest.csv" data-i="linkFirst">The November list as first published</a></li>
+        <li><a href="https://data.ny.gov/d/rc78-7x78" data-i="linkMta">The MTA's data</a></li>
+        <li><a href="../elevator-watch/" data-i="linkWatch">Elevator Watch: SEPTA outages, right now</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap"><p data-i="footer">An independent community tool by Nico Meyering. Not affiliated with the MTA.</p></div></footer>
+
+  <script src="i18n.js"></script>
+  <script src="../elevator-watch/core.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

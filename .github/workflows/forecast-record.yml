@@ -1,0 +1,51 @@
+name: Forecast record
+
+# Looks once a day for a new month of MTA elevator and escalator data. When there is one, it
+# scores the forecast filed for that month and files the next one in scorecard/data/.
+# Most days the check finds nothing and the job stops there. Rules: scripts/scorecard.py.
+on:
+  schedule:
+    - cron: "41 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forecast-record
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Is there a new month?
+        id: check
+        run: python scripts/scorecard.py check "$GITHUB_OUTPUT"
+      - name: Score it, and file the next forecast
+        if: steps.check.outputs.new == 'true'
+        run: |
+          pip install pandas==3.0.5 numpy==2.5.3 xgboost==3.4.1 scikit-learn==1.8.0 matplotlib==3.11.2
+          python scripts/scorecard.py run
+      - name: Check the record before saving it
+        if: steps.check.outputs.new == 'true'
+        run: |
+          python -m unittest discover tests
+          node --test scorecard/tests/*.test.js
+      - name: Save the record
+        if: steps.check.outputs.new == 'true'
+        run: |
+          git config user.name "uplift-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scorecard/data/
+          git diff --cached --quiet && exit 0
+          git commit -m "Forecast record: $(date -u +%Y-%m-%d)"
+          git pull --rebase --quiet
+          git push

@@ -4,6 +4,9 @@ Notable changes to this project. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+- Add On the Record (`scorecard/`): UpLift's monthly forecasts, filed before the MTA publishes and then scored in public next to two simple rules. The first one, November 2026, caught 19 of 37 long outages; the rules caught 18 each. A daily check scores and files new months.
+- Add a two-months-ahead version of the model, so a forecast can be filed before its month begins.
+- Download MTA data from the portal's supported API. Its older CSV export was switched off on December 22, 2026.
 - Elevator Watch: a new look. Every elevator that is out is a shut door with a notice taped to it and a tally mark for each day the log can prove. A new chart shows every elevator in the log, day by day. Fonts are now self-hosted, so the page no longer contacts Google.
 - Elevator Watch: say that the model is trained and tested on real MTA data and has not been tested on SEPTA. The page still said "synthetic data" after #12.
 - Elevator Watch: "at least" durations now round down, so the page never claims more time than the log shows.

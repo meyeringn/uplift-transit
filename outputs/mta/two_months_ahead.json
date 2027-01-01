@@ -1,0 +1,63 @@
+{
+  "question": "24-hour availability below 90%, two months after the latest published month",
+  "split": {
+    "train": {
+      "rows": 51829,
+      "machines": 627,
+      "first": "2015-03",
+      "last": "2022-12",
+      "base_rate": 0.132
+    },
+    "validation": {
+      "rows": 7321,
+      "machines": 634,
+      "first": "2023-01",
+      "last": "2023-12",
+      "base_rate": 0.08
+    },
+    "test": {
+      "rows": 21354,
+      "machines": 695,
+      "first": "2024-01",
+      "last": "2026-10",
+      "base_rate": 0.048
+    }
+  },
+  "trees": 265,
+  "test": {
+    "model": {
+      "auc_roc": 0.819,
+      "avg_precision": 0.352,
+      "recall_top10": 0.499,
+      "precision_top10": 0.236
+    },
+    "past_year": {
+      "auc_roc": 0.795,
+      "avg_precision": 0.316,
+      "recall_top10": 0.483,
+      "precision_top10": 0.229
+    },
+    "last_month": {
+      "auc_roc": 0.72,
+      "avg_precision": 0.277,
+      "recall_top10": 0.448,
+      "precision_top10": 0.212
+    }
+  },
+  "running_fine": {
+    "rows": 20065,
+    "base_rate": 0.034,
+    "model": {
+      "auc_roc": 0.768,
+      "avg_precision": 0.138
+    },
+    "last_month": {
+      "auc_roc": 0.619,
+      "avg_precision": 0.076
+    },
+    "past_year": {
+      "auc_roc": 0.734,
+      "avg_precision": 0.116
+    }
+  }
+}
